@@ -1,5 +1,7 @@
 # Mehnaz Design World
 
+![Mehnaz Design World logo](assets/logo.png)
+
 Plain HTML, CSS and JavaScript, with two small Vercel functions and a Supabase database. No build step and no packages.
 
 ## Structure
