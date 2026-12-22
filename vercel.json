@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "crons": [{ "path": "/api/keepalive", "schedule": "0 3 * * *" }],
   "headers": [
     {
       "source": "/assets/(.*)",

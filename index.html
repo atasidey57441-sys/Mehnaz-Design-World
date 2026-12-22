@@ -275,6 +275,7 @@ a{color:inherit}
       <div class="err" id="err" role="alert"></div>
       <button class="btn" type="submit">Write my order note</button>
       <div class="result" id="result">
+        <div class="err" id="saveMsg" style="color:var(--ink)" role="status"></div>
         <pre id="noteOut"></pre>
         <button class="btn alt" type="button" id="copy">Copy order note</button>
         <div class="err" id="copyMsg" style="color:var(--ink)" role="status"></div>
@@ -512,7 +513,24 @@ a{color:inherit}
     $("result").classList.add("on");
     $("copyMsg").textContent="";
     $("noteOut").scrollIntoView({block:"nearest",behavior:"smooth"});
+    if(!sending)send({name:name,phone:phone,date:date,note:note,design:S,summary:describe(),price:q.price,days:q.days});
   });
+  /* save the request to the shop's database */
+  var sent="",sending=false,sendBtn=$("form").querySelector('[type="submit"]');
+  function send(data){
+    var body=JSON.stringify(data),msg=$("saveMsg");
+    if(body===sent){msg.textContent="Your request is saved with the shop.";return}
+    sending=true;sendBtn.disabled=true;msg.textContent="Saving your request...";
+    fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:body})
+      .then(function(r){
+        if(r.ok){sent=body;msg.textContent="Your request is saved with the shop.";return}
+        return r.json().catch(function(){return {}}).then(function(j){fail(j.error)});
+      })
+      .catch(function(){fail()})
+      .then(function(){sending=false;sendBtn.disabled=false});
+    function fail(why){msg.textContent=(why||"We could not save your request.")+" You can still copy the note below and send it on WhatsApp."}
+  }
+
   $("copy").addEventListener("click",function(){
     var t=$("noteOut").textContent;
     try{
