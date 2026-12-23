@@ -725,9 +725,11 @@
         <div class="summary-total"><span>Total</span><span id="sum-total">$770 / &#8377;63,000</span></div>
 
         <div style="margin-bottom:12px;">
-          <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Customer Details (for /api/order)</label>
-          <input type="text" id="cust-name" placeholder="Full Name" style="width:100%;margin-top:6px;" />
-          <input type="email" id="cust-email" placeholder="Email Address" style="width:100%;margin-top:6px;" />
+          <label style="font-size:12px;font-weight:700;color:#4F463A;text-transform:uppercase;">Customer Details (for /api/order)</label>
+          <input type="text" id="cust-name" placeholder="Full Name *" style="width:100%;margin-top:6px;" />
+          <input type="tel" id="cust-phone" placeholder="Phone Number * (10-15 digits)" style="width:100%;margin-top:6px;" />
+          <input type="date" id="cust-date" placeholder="Needed by (optional)" style="width:100%;margin-top:6px;" />
+          <textarea id="cust-note" placeholder="Note (optional): occasion, size details, delivery preference" style="width:100%;margin-top:6px;min-height:70px;resize:vertical;"></textarea>
         </div>
 
         <button class="btn-primary" style="width:100%;" onclick="submitOrder()">Proceed to Secure Checkout &rarr;</button>
@@ -1177,22 +1179,118 @@ function quickAddAccessory(name, usd, inr) {
   showToast(`${name} added to bag!`);
 }
 
-async function submitOrder() {
-  const payload = {
-    customer_name: document.getElementById('cust-name').value || 'Guest Customer',
-    customer_email: document.getElementById('cust-email').value || 'guest@example.com',
-    items: state.cart
+function computeOrderTotals() {
+  const subtotalUSD = state.cart.reduce((s, i) => s + (Number(i.priceUSD || i.usd) || 0) * (Number(i.qty) || 1), 0);
+  const subtotalINR = state.cart.reduce((s, i) => s + (Number(i.priceINR || i.inr) || 0) * (Number(i.qty) || 1), 0);
+  const hasBespoke = state.cart.some(i => /custom|bespoke|bridal/i.test(String(i.name || i.title || '')));
+  const days = hasBespoke ? 14 : 7;
+  return { subtotalUSD, subtotalINR, days };
+}
+
+function buildOrderDesign() {
+  // Backend expects ids: garment,fabric,color,neck,sleeve,border (small strings) + extras array.
+  const garmentMap = {
+    'Anarkali Set': 'anarkali',
+    'Lehenga Set': 'lehenga',
+    'Sharara Suit': 'sharara',
+    'Saree / Pre-Draped': 'saree',
+    'Party Wear Dress': 'gown',
+    'Evening Gown': 'gown',
+    'Kurti & Palazzo': 'kurti',
+    'Gharara Suit': 'sharara',
+    'Indo-Western Fusion': 'gown'
   };
+  const fabricMap = { silk:'silk', georgette:'georgette', velvet:'velvet', cotton:'cotton', organza:'organza', linen:'linen', banarasi:'banarasi', brocade:'brocade', net:'net', chiffon:'chiffon', satin:'satin', rayon:'rayon', crepe:'crepe' };
+  const colorMap = { 'Royal Navy':'royal','Deep Maroon':'maroon','Emerald Green':'emerald','Crimson Red':'red','Blush Pink':'blush','Midnight Black':'charcoal','Antique Gold':'gold','Royal Blue':'royal','Ivory Cream':'ivory','Mustard Yellow':'gold','Teal':'teal','Plum':'wine' };
+
+  const garment = garmentMap[state.dressType] || 'kurti';
+  const fabric = fabricMap[(state.fibre && state.fibre.id) || 'silk'] || 'silk';
+  const color = colorMap[(state.color && state.color.name) || 'Royal Navy'] || 'royal';
+
+  const neckVal = (document.getElementById('custom-neckline')?.value || '');
+  let neck = 'round';
+  if (/sweetheart/i.test(neckVal)) neck = 'sweet';
+  else if (/v-neck|deep v/i.test(neckVal)) neck = 'v';
+  else if (/boat/i.test(neckVal)) neck = 'boat';
+  else if (/square/i.test(neckVal)) neck = 'square';
+  else if (/scoop/i.test(neckVal)) neck = 'scoop';
+  else if (/high|mandarin|collar|queen anne/i.test(neckVal)) neck = 'high';
+
+  const sleeveVal = (document.getElementById('custom-sleeve')?.value || '');
+  let sleeve = 'short';
+  if (/sleeveless/i.test(sleeveVal)) sleeve = 'none';
+  else if (/full/i.test(sleeveVal)) sleeve = 'full';
+  else sleeve = 'short';
+
+  const extras = (state.equipped || []).slice(0, 10).map(n => {
+    const s = String(n).toLowerCase();
+    if (s.includes('potli')) return 'potli';
+    if (s.includes('dupatta') || s.includes('scarf') || s.includes('veil')) return 'dupatta';
+    if (s.includes('jhumka') || s.includes('earring')) return 'jhumka';
+    return null;
+  }).filter(Boolean);
+
+  return { garment, fabric, color, neck, sleeve, border: 'plain', extras };
+}
+
+function buildOrderSummary() {
+  const totals = computeOrderTotals();
+  const items = state.cart.map(i => {
+    const title = i.title || i.name || 'Item';
+    const qty = i.qty || 1;
+    const usd = i.priceUSD || i.usd || 0;
+    const inr = i.priceINR || i.inr || 0;
+    return ${title} x ({usd} / ₹);
+  }).join('; ');
+  const equipped = (state.equipped && state.equipped.length) ?  | Accessories:  : '';
+  const summary = ${state.dressType} in  () | Cart: .trim();
+  return { summary: summary.slice(0, 500), price: totals.subtotalINR, days: totals.days };
+}
+
+async function submitOrder() {
+  if (!state.cart.length) { showToast('Your bag is empty. Add an item to place an order.'); return; }
+
+  const name = (document.getElementById('cust-name')?.value || '').trim();
+  const phone = (document.getElementById('cust-phone')?.value || '').trim();
+  const date = (document.getElementById('cust-date')?.value || '').trim();
+  const noteText = (document.getElementById('cust-note')?.value || '').trim();
+
+  if (!name) { showToast('Please enter your full name.'); document.getElementById('cust-name')?.focus(); return; }
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 10 || digits.length > 15) { showToast('Please enter a valid phone number (10-15 digits).'); document.getElementById('cust-phone')?.focus(); return; }
+
+  const design = buildOrderDesign();
+  const { summary, price, days } = buildOrderSummary();
+  const cartLine = 'Cart: ' + state.cart.map(i => ${i.title || i.name} x).join(', ');
+  const note = [noteText, cartLine].filter(Boolean).join(' | ').slice(0, 2000);
+
+  // Payload uses the exact field names the backend expects.
+  const payload = {
+    name,
+    phone,
+    date,    // "YYYY-MM-DD" or "" (backend accepts empty / null)
+    note,
+    design,
+    summary,
+    price,
+    days
+  };
+
   try {
     const res = await fetch('/api/order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    if (res.ok) showToast('Order placed successfully via /api/order!');
-    else showToast('Order saved locally (backend offline or returned non-200).');
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data && data.ok) {
+      showToast('Order saved successfully! We will contact you soon.');
+    } else {
+      const msg = (data && data.error) ? data.error : 'Could not save order. Please try again.';
+      showToast(msg);
+    }
   } catch (e) {
-    showToast('Order preview submitted! (Connect to live Vercel backend for DB save.)');
+    showToast('Could not connect to server. Please try again.');
   }
 }
 
