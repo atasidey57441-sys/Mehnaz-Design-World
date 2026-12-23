@@ -1,3 +1,2 @@
-supabase
-README.md
-.env*
+data
+server.js

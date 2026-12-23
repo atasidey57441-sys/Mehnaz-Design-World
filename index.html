@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mehnaz Design World ΓÇö Luxury Boutique, Virtual Try-On & Custom Couture</title>
+<title>Mehnaz Design World — Luxury Boutique, Virtual Try-On & Custom Couture</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -410,20 +410,6 @@
     padding: 18px 24px; text-align: center; font-size: 12px; color: var(--muted); margin-top: 32px;
   }
 </style>
-<style>
-  /* Text clarity improvements */
-  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; letter-spacing: 0.01em; }
-  :root { --muted: #4F463A; --text: #1A1612; }
-  .stage-badge { background: rgba(255,255,255,0.96) !important; backdrop-filter: none !important; font-size: 12.5px; font-weight: 700; color: #2a241d; }
-  .nav-btn { font-size: 14px; font-weight: 600; color: #4F463A; }
-  .brand-text span { font-size: 10.5px; font-weight: 700; }
-  .page-header p { font-size: 14.5px; color: #4F463A; }
-  .acc-card strong { font-size: 13px; }
-  .acc-card small, .acc-status { font-size: 11.5px; }
-  .pill { font-size: 12.5px; font-weight: 600; }
-  .product-body h3 { font-size: 22px; line-height: 1.2; }
-  .product-body .price-row span:first-child { font-size: 15px; font-weight: 700; color: #1A1612; }
-</style>
 </head>
 <body>
 
@@ -445,8 +431,8 @@
       <button class="nav-btn" data-view="fitting" onclick="switchView('fitting')">Virtual Fitting Room</button>
     </nav>
     <div class="header-actions">
-      <input type="text" class="search-box" placeholder="Search outfits, fabrics..." />
-      <button class="icon-btn" title="Wishlist" onclick="showToast('Saved items in your wishlist')">&#9825;</button>
+      <input type="text" class="search-box" id="search" oninput="runSearch()" placeholder="Search outfits, fabrics..." />
+      <button class="icon-btn" title="Wishlist" onclick="showWishlist()">&#9825;</button>
       <button class="icon-btn" title="Shopping Bag & Bespoke Order Summary" onclick="switchView('cart')">
         &#128717;<span class="badge-count" id="cart-count">2</span>
       </button>
@@ -481,7 +467,7 @@
           <div class="stage-controls">
             <button class="stage-ctrl-btn" onclick="zoomModel()">&#128269; Zoom Fabric</button>
             <button class="stage-ctrl-btn" onclick="toggleLighting()">&#9728; Studio Lighting</button>
-            <button class="stage-ctrl-btn" onclick="rotateHint()">&#8635; 360┬░ Preview</button>
+            <button class="stage-ctrl-btn" onclick="rotateHint()">&#8635; 360° Preview</button>
           </div>
           <div class="equipped-overlay" id="equipped-overlay"></div>
           <div class="stage-badge stage-bottom" id="stage-fibre-status">Pure Silk &bull; Royal Navy &bull; Anarkali Set</div>
@@ -490,7 +476,7 @@
 
       <!-- Right: Dress, Universal Colors & Fibre Selector -->
       <div class="panel">
-        <div class="panel-title"><span>Dress Trial &amp; Fabric</span><span style="color:var(--gold-dark);">$345 / &#8377;28,500</span></div>
+        <div class="panel-title"><span>Dress Trial &amp; Fabric</span><span id="tryon-price" style="color:var(--gold-dark);">$345 / &#8377;28,500</span></div>
 
         <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Dress Type / Style</label>
         <div class="pill-grid" id="dress-type-grid" style="margin-top:6px;"></div>
@@ -516,10 +502,6 @@
       </div>
       <button class="btn-primary" onclick="switchView('custom')">Open Custom Couture Studio &rarr;</button>
     </div>
-    <div class="panel" style="margin-top:20px;">
-      <div class="panel-title"><span id="dress-results-title">Dresses in this style</span><span style="color:var(--gold-dark);font-size:12px;font-weight:700;">Click a dress to preview it</span></div>
-      <div class="catalog-grid" id="dress-type-results" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));"></div>
-    </div>
   </section>
 
   <!-- 2. NEW ARRIVALS VIEW -->
@@ -530,16 +512,16 @@
     </div>
     <div class="filter-bar">
       <div class="filter-group">
-        <button class="pill active">All New Arrivals</button>
-        <button class="pill" onclick="switchView('collections')">Party Wear</button>
-        <button class="pill">Anarkali Sets</button>
-        <button class="pill">Lehengas</button>
-        <button class="pill">Sarees</button>
-        <button class="pill">Shararas</button>
+        <button class="pill arr-pill active" onclick="setArrivalFilter('all', this)">All New Arrivals</button>
+        <button class="pill" onclick="document.getElementById('col-filter-type').value='Party Wear';renderCollections();switchView('collections')">Party Wear</button>
+        <button class="pill arr-pill" onclick="setArrivalFilter('Anarkali', this)">Anarkali Sets</button>
+        <button class="pill arr-pill" onclick="setArrivalFilter('Lehenga', this)">Lehengas</button>
+        <button class="pill arr-pill" onclick="setArrivalFilter('Saree', this)">Sarees</button>
+        <button class="pill arr-pill" onclick="setArrivalFilter('Sharara', this)">Shararas</button>
       </div>
       <div class="filter-group">
         <span style="font-size:12px;color:var(--muted);">Sort:</span>
-        <select><option>Newest First</option><option>Price: Low to High</option><option>Price: High to Low</option></select>
+        <select id="arr-sort" onchange="renderArrivals()"><option value="new">Newest First</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select>
       </div>
     </div>
     <div class="catalog-grid" id="arrivals-grid"></div>
@@ -694,13 +676,13 @@
       <div class="panel">
         <div class="panel-title">Fit Analysis</div>
         <div style="font-size:12.5px;">
-          <strong>Shoulders (14.5&quot;)</strong> ΓÇö Comfort Fit
+          <strong>Shoulders (14.5&quot;)</strong> — Comfort Fit
           <div class="meter-bar"><div class="meter-fill" style="width:94%;background:var(--success);"></div></div>
-          <strong>Chest (34.2&quot;)</strong> ΓÇö Perfect Fit
+          <strong>Chest (34.2&quot;)</strong> — Perfect Fit
           <div class="meter-bar"><div class="meter-fill" style="width:98%;background:var(--success);"></div></div>
-          <strong>Waist (28.1&quot;)</strong> ΓÇö Tailored Fit
+          <strong>Waist (28.1&quot;)</strong> — Tailored Fit
           <div class="meter-bar"><div class="meter-fill" style="width:96%;background:var(--success);"></div></div>
-          <strong>Length (54&quot;)</strong> ΓÇö Floor Length
+          <strong>Length (54&quot;)</strong> — Floor Length
           <div class="meter-bar"><div class="meter-fill" style="width:100%;background:var(--success);"></div></div>
         </div>
         <button class="btn-primary" style="width:100%;margin-top:12px;" onclick="switchView('cart')">Proceed to Shopping Bag &rarr;</button>
@@ -735,15 +717,13 @@
         <div class="summary-total"><span>Total</span><span id="sum-total">$770 / &#8377;63,000</span></div>
 
         <div style="margin-bottom:12px;">
-          <label style="font-size:12px;font-weight:700;color:#4F463A;text-transform:uppercase;">Customer Details (for /api/order)</label>
-          <input type="text" id="cust-name" placeholder="Full Name *" style="width:100%;margin-top:6px;" />
-          <input type="tel" id="cust-phone" placeholder="Phone Number * (10-15 digits)" style="width:100%;margin-top:6px;" />
-          <input type="date" id="cust-date" style="width:100%;margin-top:6px;" />
-          <textarea id="cust-note" placeholder="Note (optional)" style="width:100%;margin-top:6px;min-height:70px;resize:vertical;"></textarea>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Your Details</label>
+          <input type="text" id="cust-name" placeholder="Full Name" style="width:100%;margin-top:6px;" />
+          <input type="email" id="cust-email" placeholder="Email Address" style="width:100%;margin-top:6px;" />
         </div>
 
-        <button class="btn-primary" style="width:100%;" onclick="submitOrder()">Proceed to Secure Checkout &rarr;</button>
-        <button class="btn-outline" style="width:100%;margin-top:8px;" onclick="showToast('Video styling consultation request noted!')">Book Free Styling Consultation</button>
+        <button class="btn-primary" style="width:100%;" onclick="submitOrder(this)">Proceed to Secure Checkout &rarr;</button>
+        <button class="btn-outline" style="width:100%;margin-top:8px;" onclick="bookConsultation(this)">Book Free Styling Consultation</button>
         <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">&#10003; Free Worldwide Shipping &bull; &#10003; Custom Fit Guarantee</p>
       </div>
     </div>
@@ -751,7 +731,7 @@
 </main>
 
 <footer>
-  &copy; 2026 Mehnaz Design World. Handcrafted Couture &amp; Authentic Heritage Fibres. Frontend seamlessly connected to <code>POST /api/order</code>.
+  &copy; 2026 Mehnaz Design World. Handcrafted Couture &amp; Authentic Heritage Fibres.
 </footer>
 
 <div class="toast" id="toast"></div>
@@ -778,11 +758,11 @@ const COLORS = [
 ];
 
 const FIBRES = [
-  { id: 'silk', name: 'Pure Silk', desc: 'Rich lustrous sheen, heavy fluid drape', img: 'assets/images/swatch-silk.jpg', note: '100% Mulberry Silk ΓÇö Luminous luster, fluid drape & crisp zari reflection.', sheen: 'brightness(1.05) contrast(1.06)', overlay: 'linear-gradient(125deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 45%, rgba(255,255,255,0.22) 100%)', drape: 95, breath: 75, gsm: '75 GSM' },
-  { id: 'velvet', name: 'Royal Velvet', desc: 'Plush soft texture, heavyweight drape', img: 'assets/images/swatch-velvet.jpg', note: 'Plush Royal Velvet ΓÇö Deep matte-plush absorption, rich shadows & structured fall.', sheen: 'brightness(0.88) contrast(1.18) saturate(1.2)', overlay: 'radial-gradient(circle at 50% 40%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.35) 100%)', drape: 72, breath: 35, gsm: '240 GSM' },
-  { id: 'georgette', name: 'Georgette & Chiffon', desc: 'Lightweight, crinkled sheer texture', img: 'assets/images/swatch-georgette.jpg', note: 'Georgette & Chiffon ΓÇö Airy, soft crinkled weave with subtle light diffusion.', sheen: 'brightness(1.06) contrast(0.95)', overlay: 'linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 100%)', drape: 98, breath: 90, gsm: '45 GSM' },
-  { id: 'organza', name: 'Crisp Organza', desc: 'Structured sheer volume & crisp sheen', img: 'assets/images/swatch-organza.jpg', note: 'Crisp Organza ΓÇö Translucent structured flare with delicate iridescent highlights.', sheen: 'brightness(1.12) contrast(1.02) saturate(0.9)', overlay: 'linear-gradient(135deg, rgba(255,255,255,0.32) 0%, transparent 50%, rgba(255,255,255,0.24) 100%)', drape: 62, breath: 88, gsm: '35 GSM' },
-  { id: 'linen', name: 'Linen-Cotton Blend', desc: 'Natural matte slub, relaxed drape', img: 'assets/images/swatch-linen.jpg', note: 'Linen-Cotton Blend ΓÇö Breathable organic matte finish with relaxed artisanal texture.', sheen: 'brightness(1.02) contrast(0.92) saturate(0.82)', overlay: 'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 4px)', drape: 68, breath: 96, gsm: '120 GSM' }
+  { id: 'silk', name: 'Pure Silk', desc: 'Rich lustrous sheen, heavy fluid drape', img: 'assets/images/swatch-silk.jpg', note: '100% Mulberry Silk — Luminous luster, fluid drape & crisp zari reflection.', sheen: 'brightness(1.05) contrast(1.06)', overlay: 'linear-gradient(125deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 45%, rgba(255,255,255,0.22) 100%)', drape: 95, breath: 75, gsm: '75 GSM' },
+  { id: 'velvet', name: 'Royal Velvet', desc: 'Plush soft texture, heavyweight drape', img: 'assets/images/swatch-velvet.jpg', note: 'Plush Royal Velvet — Deep matte-plush absorption, rich shadows & structured fall.', sheen: 'brightness(0.88) contrast(1.18) saturate(1.2)', overlay: 'radial-gradient(circle at 50% 40%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.35) 100%)', drape: 72, breath: 35, gsm: '240 GSM' },
+  { id: 'georgette', name: 'Georgette & Chiffon', desc: 'Lightweight, crinkled sheer texture', img: 'assets/images/swatch-georgette.jpg', note: 'Georgette & Chiffon — Airy, soft crinkled weave with subtle light diffusion.', sheen: 'brightness(1.06) contrast(0.95)', overlay: 'linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 100%)', drape: 98, breath: 90, gsm: '45 GSM' },
+  { id: 'organza', name: 'Crisp Organza', desc: 'Structured sheer volume & crisp sheen', img: 'assets/images/swatch-organza.jpg', note: 'Crisp Organza — Translucent structured flare with delicate iridescent highlights.', sheen: 'brightness(1.12) contrast(1.02) saturate(0.9)', overlay: 'linear-gradient(135deg, rgba(255,255,255,0.32) 0%, transparent 50%, rgba(255,255,255,0.24) 100%)', drape: 62, breath: 88, gsm: '35 GSM' },
+  { id: 'linen', name: 'Linen-Cotton Blend', desc: 'Natural matte slub, relaxed drape', img: 'assets/images/swatch-linen.jpg', note: 'Linen-Cotton Blend — Breathable organic matte finish with relaxed artisanal texture.', sheen: 'brightness(1.02) contrast(0.92) saturate(0.82)', overlay: 'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 4px)', drape: 68, breath: 96, gsm: '120 GSM' }
 ];
 
 const ACCESSORIES = {
@@ -795,7 +775,7 @@ const ACCESSORIES = {
   'Bags & Clutches': [
     { name: 'Zardozi Silk Potli', price: '$45' },
     { name: 'Embroidered Clutch', price: '$38' },
-    { name: 'Gold Minaudi├¿re', price: '$52' }
+    { name: 'Gold Minaudière', price: '$52' }
   ],
   'Footwear': [
     { name: 'Embellished Mojari Juttis', price: '$42' },
@@ -813,10 +793,10 @@ const ACCESSORIES = {
 };
 
 const ARRIVALS = [
-  { name: 'Gul-e-Noor Anarkali Set', fabric: 'Pure Mulberry Silk', price: '$345 / Γé╣28,500', img: 'assets/images/arrival-anarkali.jpg' },
-  { name: 'Zoya Embroidered Lehenga', fabric: 'Plush Royal Velvet', price: '$420 / Γé╣34,800', img: 'assets/images/arrival-lehenga.jpg' },
-  { name: 'Meher Floral Organza Saree', fabric: 'Crisp Organza', price: '$295 / Γé╣24,200', img: 'assets/images/arrival-saree.jpg' },
-  { name: 'Noor-ul-Ain Sharara Suit', fabric: 'Georgette & Zari', price: '$310 / Γé╣25,600', img: 'assets/images/arrival-sharara.jpg' }
+  { sku: 'arr-anarkali', dress: 'Anarkali Set', kind: 'Anarkali', usd: 345, inr: 28500, name: 'Gul-e-Noor Anarkali Set', fabric: 'Pure Mulberry Silk', price: '$345 / ₹28,500', img: 'assets/images/arrival-anarkali.jpg' },
+  { sku: 'arr-lehenga', dress: 'Lehenga Set', kind: 'Lehenga', usd: 420, inr: 34800, name: 'Zoya Embroidered Lehenga', fabric: 'Plush Royal Velvet', price: '$420 / ₹34,800', img: 'assets/images/arrival-lehenga.jpg' },
+  { sku: 'arr-saree', dress: 'Saree / Pre-Draped', kind: 'Saree', usd: 295, inr: 24200, name: 'Meher Floral Organza Saree', fabric: 'Crisp Organza', price: '$295 / ₹24,200', img: 'assets/images/arrival-saree.jpg' },
+  { sku: 'arr-sharara', dress: 'Sharara Suit', kind: 'Sharara', usd: 310, inr: 25600, name: 'Noor-ul-Ain Sharara Suit', fabric: 'Georgette & Zari', price: '$310 / ₹25,600', img: 'assets/images/arrival-sharara.jpg' }
 ];
 
 const COLLECTIONS = [
@@ -824,13 +804,24 @@ const COLLECTIONS = [
   { name: 'Royal Anarkali Sets', type: 'Anarkali', count: '52 Designs', fabric: 'Pure Banarasi Silk', img: 'assets/images/col-anarkali.jpg' },
   { name: 'Lehenga & Choli', type: 'Lehenga', count: '48 Designs', fabric: 'Silk & Georgette', img: 'assets/images/col-lehenga.jpg' },
   { name: 'Sharara & Gharara', type: 'Sharara', count: '38 Designs', fabric: 'Georgette & Chiffon', img: 'assets/images/col-sharara.jpg' },
-  { name: 'Designer Party Wear', type: 'Party Wear', count: '48 Glamorous Styles', fabric: 'Party Wear ΓÇó Sequin & Silk', img: 'assets/images/col-partywear.jpg' },
+  { name: 'Designer Party Wear', type: 'Party Wear', count: '48 Glamorous Styles', fabric: 'Party Wear • Sequin & Silk', img: 'assets/images/col-partywear.jpg' },
   { name: 'Handwoven Sarees', type: 'Saree', count: '56 Heirloom Pieces', fabric: '100% Handwoven Silk', img: 'assets/images/col-saree.jpg' },
   { name: 'Indo-Western Fusion', type: 'Indo-Western', count: '32 Contemporary Cuts', fabric: 'Silk & Organza Blend', img: 'assets/images/col-indowestern.jpg' },
   { name: 'Festive Velvet Edit', type: 'Velvet', count: '42 Luxury Styles', fabric: 'Plush Royal Velvet', img: 'assets/images/col-velvet.jpg' }
 ];
 
+function savedWishlist() {
+  try {
+    const list = JSON.parse(localStorage.getItem('mdw-wishlist'));
+    return Array.isArray(list) ? list : [];
+  } catch (e) { return []; }
+}
+
 let state = {
+  product: null,
+  arrivalKind: 'all',
+  wishOnly: false,
+  wishlist: savedWishlist(),
   dressType: 'Anarkali Set',
   color: COLORS[0],
   fibre: FIBRES[0],
@@ -840,21 +831,22 @@ let state = {
   brightLight: false,
   cart: [
     {
-      title: 'Gul-e-Noor Embroidered Anarkali',
+      sku: 'arr-anarkali', title: 'Gul-e-Noor Anarkali Set',
       type: 'Ready-to-Wear',
       style: 'Anarkali Gown Set',
       fibre: 'Pure Silk',
       color: 'Royal Navy',
-      details: 'Size: M (Natural Fit) ΓÇó Accessories: Kundan Choker, Mojari Juttis',
+      details: 'Size: M (Natural Fit) • Accessories: Kundan Choker, Mojari Juttis',
       usd: 345, inr: 28500, qty: 1, img: 'assets/images/model-anarkali.jpg'
     },
     {
-      title: 'Custom Bespoke Lehenga Choli',
+      sku: 'bespoke', title: 'Custom Bespoke Lehenga Choli',
+      measurements: { bust: '34"', waist: '28"', hips: '', length: '42"' },
       type: 'Custom Couture Studio',
       style: 'Lehenga & Choli',
       fibre: 'Royal Velvet',
       color: 'Deep Maroon',
-      details: 'Sweetheart Neckline ΓÇó Zardozi ΓÇó Bust: 34", Waist: 28", Length: 42"',
+      details: 'Sweetheart Neckline • Zardozi • Bust: 34", Waist: 28", Length: 42"',
       usd: 425, inr: 34500, qty: 1, img: 'assets/images/cart-bespoke.jpg'
     }
   ]
@@ -873,6 +865,43 @@ function showToast(msg) {
   t.style.display = 'block';
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => t.style.display = 'none', 2600);
+}
+
+const money = (usd, inr) => `$${usd} / ₹${inr.toLocaleString('en-IN')}`;
+const matches = (...fields) => fields.join(' ').toLowerCase().includes(document.getElementById('search').value.trim().toLowerCase());
+
+function setArrivalFilter(kind, button) {
+  state.arrivalKind = kind;
+  state.wishOnly = false;
+  document.querySelectorAll('.arr-pill').forEach(p => p.classList.toggle('active', p === button));
+  renderArrivals();
+}
+
+function runSearch() {
+  state.wishOnly = false;
+  renderArrivals();
+  renderCollections();
+  const inCollections = document.getElementById('view-collections').classList.contains('active');
+  if (document.getElementById('search').value.trim() && !inCollections) {
+    // Fabrics such as Linen only appear in collections or nowhere in arrivals.
+    const none = !document.querySelector('#arrivals-grid .product-card');
+    switchView(none && document.querySelector('#collections-grid .product-card') ? 'collections' : 'arrivals');
+  }
+}
+
+function toggleWish(sku) {
+  state.wishlist = state.wishlist.includes(sku) ? state.wishlist.filter(x => x !== sku) : [...state.wishlist, sku];
+  try { localStorage.setItem('mdw-wishlist', JSON.stringify(state.wishlist)); } catch (e) {}
+  renderArrivals();
+}
+
+function showWishlist() {
+  if (!state.wishlist.length) return showToast('Your wishlist is empty. Tap Save on a New Arrival.');
+  document.getElementById('search').value = '';
+  setArrivalFilter('all', null);
+  state.wishOnly = true;
+  renderArrivals();
+  switchView('arrivals');
 }
 
 function renderTryOnControls() {
@@ -920,94 +949,38 @@ function applyVisualFilters() {
   updateCustomSummary();
 }
 
-function dressTypeImage(type) {
-  const map = {
-    'Anarkali Set': 'assets/images/model-anarkali.jpg',
-    'Lehenga Set': 'assets/images/arrival-lehenga.jpg',
-    'Sharara Suit': 'assets/images/arrival-sharara.jpg',
-    'Saree / Pre-Draped': 'assets/images/arrival-saree.jpg',
-    'Party Wear Dress': 'assets/images/col-partywear.jpg',
-    'Evening Gown': 'assets/images/col-partywear.jpg',
-    'Kurti & Palazzo': 'assets/images/col-indowestern.jpg',
-    'Gharara Suit': 'assets/images/col-sharara.jpg',
-    'Indo-Western Fusion': 'assets/images/col-indowestern.jpg'
-  };
-  return map[type] || 'assets/images/model-anarkali.jpg';
+function setDressType(d) {
+  if (state.product && state.product.dress !== d) loadProduct(null);
+  state.dressType = d;
+  renderTryOnControls();
 }
 
-function renderDressTypeResults() {
-  const type = state.dressType;
-  const typeKey = type.toLowerCase();
-  const keywords = typeKey.split(/[^a-z]+/).filter(w => w.length > 2 && !['set','wear','pre','and','suit'].includes(w));
-  const byType = (COLLECTIONS || []).filter(c => {
-    const ct = (c.type||'').toLowerCase();
-    const cn = (c.name||'').toLowerCase();
-    if (ct === typeKey) return true;
-    if (type === 'Anarkali Set' && ct.includes('anarkali')) return true;
-    if (type === 'Lehenga Set' && ct.includes('lehenga')) return true;
-    if (type === 'Sharara Suit' && (ct.includes('sharara') || ct.includes('gharara'))) return true;
-    if (type === 'Saree / Pre-Draped' && ct.includes('saree')) return true;
-    if (type === 'Party Wear Dress' && ct.includes('party')) return true;
-    if (type === 'Evening Gown' && (ct.includes('party') || ct.includes('indo'))) return true;
-    if (type === 'Kurti & Palazzo' && (ct.includes('indo') || ct.includes('ready'))) return true;
-    if (type === 'Gharara Suit' && (ct.includes('sharara') || ct.includes('gharara'))) return true;
-    if (type === 'Indo-Western Fusion' && ct.includes('indo')) return true;
-    return keywords.some(k => ct.includes(k) || cn.includes(k));
-  });
-  const arrivalMatches = (ARRIVALS || []).filter(a => {
-    const n = (a.name||'').toLowerCase();
-    if (type === 'Anarkali Set' && n.includes('anarkali')) return true;
-    if (type === 'Lehenga Set' && n.includes('lehenga')) return true;
-    if (type === 'Sharara Suit' && (n.includes('sharara') || n.includes('gharara'))) return true;
-    if (type === 'Saree / Pre-Draped' && n.includes('saree')) return true;
-    return keywords.some(k => n.includes(k));
-  });
-  const items = [];
-  const seen = new Set();
-  byType.forEach(c => { const k=c.name; if(!seen.has(k)){ seen.add(k); items.push({name:c.name, img:c.img, price:'From Collection', fabric:c.fabric, kind:'collection'}); } });
-  arrivalMatches.forEach(a => { const k=a.name; if(!seen.has(k)){ seen.add(k); items.push({name:a.name, img:a.img, price:a.price, fabric:a.fabric, kind:'arrival'}); } });
-  const fallback = items.length ? items : (COLLECTIONS||[]).slice(0,4).map(c=>({name:c.name,img:c.img,price:'From Collection',fabric:c.fabric,kind:'collection'}));
-  const title = document.getElementById('dress-results-title');
-  if (title) title.textContent = type + ' - available designs';
-  const grid = document.getElementById('dress-type-results');
-  if (!grid) return;
-  grid.innerHTML = fallback.map((item, idx) => `
-    <div class="product-card" style="cursor:pointer;" onclick="previewDressTypeItem(${idx})" data-name="${item.name.replace(/"/g,'&quot;')}" data-img="${item.img}" data-fabric="${item.fabric}">
-      <div class="product-img" style="height:260px;">
-        <span class="fabric-tag">${item.fabric}</span>
-        <img src="${item.img}" alt="${item.name}" style="width:100%;height:100%;object-fit:cover;object-position:top center;" onerror="this.onerror=null;this.src='assets/images/model-anarkali.jpg'" />
-      </div>
-      <div class="product-body">
-        <h3 style="font-size:20px;">${item.name}</h3>
-        <div class="price-row"><span style="font-size:14px;">${item.price}</span><span style="font-size:12px;color:#4F463A;">${type}</span></div>
-        <button class="btn-gold" type="button">Preview this dress</button>
-      </div>
-    </div>
-  `).join('');
-  window.__dressTypeResults = fallback;
-
-  const previewImg = document.getElementById('tryon-model-img');
-  if (previewImg) {
-    const typeImg = (fallback[0] && fallback[0].img) ? fallback[0].img : dressTypeImage(type);
-    previewImg.onerror = function(){ this.onerror=null; this.src='assets/images/model-anarkali.jpg'; };
-    previewImg.src = typeImg;
-    previewImg.alt = type + ' preview';
-  }
+// Show a catalogue item (or the default look) in the try-on studio.
+function loadProduct(item, img) {
+  state.product = item;
+  const src = item ? item.img : img || 'assets/images/model-anarkali.jpg';
+  ['tryon-model-img', 'custom-model-img'].forEach(id => document.getElementById(id).src = src);
+  document.getElementById('tryon-price').textContent = money(item ? item.usd : 345, item ? item.inr : 28500);
 }
 
-function previewDressTypeItem(idx) {
-  const item = (window.__dressTypeResults || [])[idx];
-  if (!item) return;
-  const img = document.getElementById('tryon-model-img');
-  if (img) { img.src = item.img; img.alt = item.name; img.style.transform = 'scale(1)'; state.zoomed = false; }
-  const status = document.getElementById('stage-fibre-status');
-  if (status) status.innerHTML = `${state.fibre.name} &bull; ${state.color.name} &bull; ${item.name}`;
-  applyVisualFilters();
-  showToast('Previewing: ' + item.name);
-  document.querySelector('.model-stage')?.scrollIntoView({behavior:'smooth', block:'center'});
+function tryArrival(sku) {
+  const item = ARRIVALS.find(a => a.sku === sku);
+  loadProduct(item);
+  state.dressType = item.dress;
+  renderTryOnControls();
+  switchView('tryon');
+  showToast(`Loaded ${item.name} into Virtual Try-On`);
 }
 
-function setDressType(d) { state.dressType = d; renderTryOnControls(); renderDressTypeResults(); }
+function tryCollection(type) {
+  const col = COLLECTIONS.find(c => c.type === type);
+  const dress = { Bridal: 'Lehenga Set', Anarkali: 'Anarkali Set', Lehenga: 'Lehenga Set', Sharara: 'Sharara Suit', 'Party Wear': 'Party Wear Dress', Saree: 'Saree / Pre-Draped', 'Indo-Western': 'Indo-Western Fusion', Velvet: 'Lehenga Set' };
+  loadProduct(null, col.img);
+  state.dressType = dress[type];
+  renderTryOnControls();
+  switchView('tryon');
+  showToast(`Loaded ${col.name} into Virtual Try-On`);
+}
 function setColor(i) { state.color = COLORS[i]; renderTryOnControls(); }
 function setFibre(i) { state.fibre = FIBRES[i]; renderTryOnControls(); renderFabricCompare(); }
 function zoomModel() {
@@ -1015,7 +988,7 @@ function zoomModel() {
   document.getElementById('tryon-model-img').style.transform = state.zoomed ? 'scale(1.45)' : 'scale(1)';
 }
 function toggleLighting() { state.brightLight = !state.brightLight; applyVisualFilters(); }
-function rotateHint() { showToast('360┬░ studio rotation preview enabled'); }
+function rotateHint() { showToast('360° preview is not available yet'); }
 
 function renderAccessories() {
   document.getElementById('acc-tabs').innerHTML = Object.keys(ACCESSORIES).map(k =>
@@ -1025,11 +998,11 @@ function renderAccessories() {
     const eq = state.equipped.includes(a.name);
     return `<div class="acc-card ${eq ? 'equipped' : ''}" onclick="toggleAccessory('${a.name}')">
       <div><strong>${a.name}</strong><small>${a.price}</small></div>
-      <div class="acc-status">${eq ? 'Γ£ô Equipped' : 'Try On'}</div>
+      <div class="acc-status">${eq ? '✓ Equipped' : 'Try On'}</div>
     </div>`;
   }).join('');
   document.getElementById('eq-count').textContent = `${state.equipped.length} Equipped`;
-  document.getElementById('equipped-overlay').innerHTML = state.equipped.slice(0, 4).map(e => `<div class="eq-chip">Γ£ô ${e}</div>`).join('');
+  document.getElementById('equipped-overlay').innerHTML = state.equipped.slice(0, 4).map(e => `<div class="eq-chip">✓ ${e}</div>`).join('');
 }
 
 function toggleAccessory(name) {
@@ -1039,7 +1012,12 @@ function toggleAccessory(name) {
 }
 
 function renderArrivals() {
-  document.getElementById('arrivals-grid').innerHTML = ARRIVALS.map(item => `
+  const sort = document.getElementById('arr-sort').value;
+  const list = ARRIVALS.filter(a => (state.arrivalKind === 'all' || a.kind === state.arrivalKind)
+    && (!state.wishOnly || state.wishlist.includes(a.sku))
+    && matches(a.name, a.fabric, a.kind));
+  if (sort !== 'new') list.sort((a, b) => sort === 'low' ? a.usd - b.usd : b.usd - a.usd);
+  document.getElementById('arrivals-grid').innerHTML = list.map(item => `
     <div class="product-card">
       <div class="product-img">
         <span class="fabric-tag">${item.fabric}</span>
@@ -1049,15 +1027,16 @@ function renderArrivals() {
         <h3>${item.name}</h3>
         <div class="price-row"><span>${item.price}</span><span style="font-size:11px;color:var(--muted);">12 Colors</span></div>
         <div class="mini-swatches">${COLORS.slice(0, 6).map(c => `<span style="background:${c.hex}"></span>`).join('')}</div>
-        <button class="btn-gold" onclick="switchView('tryon');showToast('Loaded ${item.name} into Virtual Try-On')">Quick Try-On</button>
+        <button class="btn-gold" onclick="tryArrival('${item.sku}')">Quick Try-On</button>
+        <button class="btn-outline" onclick="toggleWish('${item.sku}')">${state.wishlist.includes(item.sku) ? '&#9829; Saved' : '&#9825; Save'}</button>
       </div>
     </div>
-  `).join('');
+  `).join('') || '<p>No matching pieces found.</p>';
 }
 
 function renderCollections() {
   const filter = document.getElementById('col-filter-type').value;
-  const list = filter === 'all' ? COLLECTIONS : COLLECTIONS.filter(c => c.type === filter);
+  const list = COLLECTIONS.filter(c => (filter === 'all' || c.type === filter) && matches(c.name, c.fabric, c.type));
   document.getElementById('collections-grid').innerHTML = list.map(col => `
     <div class="product-card">
       <div class="product-img">
@@ -1066,12 +1045,12 @@ function renderCollections() {
       </div>
       <div class="product-body">
         <h3>${col.name}</h3>
-        <div style="font-size:12px;color:var(--muted);">${col.count} ΓÇó All colors available</div>
+        <div style="font-size:12px;color:var(--muted);">${col.count} • All colors available</div>
         <div class="mini-swatches">${COLORS.slice(0, 6).map(c => `<span style="background:${c.hex}"></span>`).join('')}</div>
-        <button class="btn-gold" onclick="switchView('tryon')">Explore &amp; Try On</button>
+        <button class="btn-gold" onclick="tryCollection('${col.type}')">Explore &amp; Try On</button>
       </div>
     </div>
-  `).join('');
+  `).join('') || '<p>No matching collections found.</p>';
 }
 
 function renderFabricShowcase() {
@@ -1114,12 +1093,13 @@ function updateCustomSummary() {
 }
 
 function renderCart() {
+  state.requestId = null; // bag changed, so the next checkout is a new order
   const c = document.getElementById('cart-items-container');
   c.innerHTML = state.cart.map((item, idx) => `
     <div class="cart-item">
       <img src="${item.img}" alt="${item.title}" />
       <div class="cart-item-info">
-        ${item.type.includes('Custom') ? '<span class="bespoke-badge">Γ£ª CUSTOM COUTURE STUDIO</span>' : ''}
+        ${item.type.includes('Custom') ? '<span class="bespoke-badge">✦ CUSTOM COUTURE STUDIO</span>' : ''}
         <h3>${item.title}</h3>
         <div class="cart-meta">
           <span><strong>Style:</strong> ${item.style}</span>
@@ -1129,7 +1109,7 @@ function renderCart() {
         </div>
         <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${item.details}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong style="color:var(--gold-dark);font-size:15px;">$${item.usd} / Γé╣${item.inr.toLocaleString('en-IN')}</strong>
+          <strong style="color:var(--gold-dark);font-size:15px;">$${item.usd} / ₹${item.inr.toLocaleString('en-IN')}</strong>
           <button class="btn-outline" onclick="state.cart.splice(${idx},1);renderCart()">Remove</button>
         </div>
       </div>
@@ -1138,21 +1118,24 @@ function renderCart() {
 
   const totalUsd = state.cart.reduce((s, i) => s + i.usd * i.qty, 0);
   const totalInr = state.cart.reduce((s, i) => s + i.inr * i.qty, 0);
-  document.getElementById('cart-count').textContent = state.cart.length;
-  document.getElementById('sum-qty').textContent = state.cart.length;
-  document.getElementById('sum-sub').textContent = `$${totalUsd} / Γé╣${totalInr.toLocaleString('en-IN')}`;
-  document.getElementById('sum-total').textContent = `$${totalUsd} / Γé╣${totalInr.toLocaleString('en-IN')}`;
+  const qty = state.cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cart-count').textContent = qty;
+  document.getElementById('sum-qty').textContent = qty;
+  document.getElementById('sum-sub').textContent = `$${totalUsd} / ₹${totalInr.toLocaleString('en-IN')}`;
+  document.getElementById('sum-total').textContent = `$${totalUsd} / ₹${totalInr.toLocaleString('en-IN')}`;
 }
 
 function addCurrentLookToCart() {
+  const p = state.product;
   state.cart.push({
-    title: `Gul-e-Noor ${state.dressType}`,
+    sku: p ? p.sku : 'look',
+    title: p ? p.name : `Gul-e-Noor ${state.dressType}`,
     type: 'Ready-to-Wear',
     style: state.dressType,
     fibre: state.fibre.name,
     color: state.color.name,
     details: `Accessories: ${state.equipped.join(', ') || 'None'}`,
-    usd: 345, inr: 28500, qty: 1, img: 'assets/images/model-anarkali.jpg'
+    usd: p ? p.usd : 345, inr: p ? p.inr : 28500, qty: 1, img: document.getElementById('tryon-model-img').getAttribute('src')
   });
   renderCart();
   showToast('Complete look added to your Shopping Bag!');
@@ -1164,13 +1147,17 @@ function addBespokeToCart() {
   const emb = document.getElementById('custom-embroidery').value;
   const bust = document.getElementById('meas-bust').value;
   const waist = document.getElementById('meas-waist').value;
+  const hips = document.getElementById('meas-hips').value;
+  const length = document.getElementById('meas-len').value;
   state.cart.push({
+    sku: 'bespoke',
+    measurements: { bust, waist, hips, length },
     title: `Custom Bespoke ${state.dressType}`,
     type: 'Custom Couture Studio',
     style: state.dressType,
     fibre: state.fibre.name,
     color: state.color.name,
-    details: `${neck} ΓÇó ${sleeve} ΓÇó ${emb} ΓÇó Bust: ${bust}, Waist: ${waist}`,
+    details: `${neck} • ${sleeve} • ${emb} • Bust: ${bust}, Waist: ${waist}, Hips: ${hips}, Length: ${length}`,
     usd: 425, inr: 34500, qty: 1, img: 'assets/images/cart-bespoke.jpg'
   });
   renderCart();
@@ -1179,7 +1166,9 @@ function addBespokeToCart() {
 }
 
 function quickAddAccessory(name, usd, inr) {
+  const skus = { 'Polki Bangles Set': 'acc-bangles', 'Zardozi Silk Potli': 'acc-potli', 'Maang Tikka': 'acc-tikka' };
   state.cart.push({
+    sku: skus[name],
     title: name, type: 'Accessory', style: 'Handcrafted Accessory',
     fibre: 'Gold-Plated / Silk', color: 'Antique Gold', details: 'Matching add-on',
     usd, inr, qty: 1, img: 'assets/images/col-partywear.jpg'
@@ -1188,94 +1177,54 @@ function quickAddAccessory(name, usd, inr) {
   showToast(`${name} added to bag!`);
 }
 
-function computeOrderTotals() {
-  const subtotalINR = state.cart.reduce((s, i) => s + (Number(i.inr) || 0) * (Number(i.qty) || 1), 0);
-  const hasBespoke = state.cart.some(i => /custom|bespoke|bridal/i.test(String(i.title || i.name || '')));
-  const days = hasBespoke ? 14 : 7;
-  return { subtotalINR, days };
+function customerDetails() {
+  const name = document.getElementById('cust-name');
+  const email = document.getElementById('cust-email');
+  if (!name.value.trim()) { name.focus(); showToast('Please enter your full name.'); return null; }
+  if (!email.value.trim() || !email.checkValidity()) { email.focus(); showToast('Please enter a valid email address.'); return null; }
+  return { customer_name: name.value.trim(), customer_email: email.value.trim() };
 }
 
-function buildOrderDesign() {
-  const garmentMap = {
-    'Anarkali Set': 'anarkali', 'Lehenga Set': 'lehenga', 'Sharara Suit': 'sharara',
-    'Saree / Pre-Draped': 'saree', 'Party Wear Dress': 'gown', 'Evening Gown': 'gown',
-    'Kurti & Palazzo': 'kurti', 'Gharara Suit': 'sharara', 'Indo-Western Fusion': 'gown'
-  };
-  const fabricMap = { silk:'silk', georgette:'georgette', velvet:'velvet', cotton:'cotton', organza:'organza', linen:'linen', banarasi:'banarasi', brocade:'brocade', net:'net', chiffon:'chiffon', satin:'satin', rayon:'rayon', crepe:'crepe' };
-  const colorMap = { 'Royal Navy':'royal','Deep Maroon':'maroon','Emerald Green':'emerald','Crimson Red':'red','Blush Pink':'blush','Midnight Black':'charcoal','Antique Gold':'gold','Royal Blue':'royal','Ivory Cream':'ivory','Mustard Yellow':'gold','Teal':'teal','Plum':'wine' };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
 
-  const garment = garmentMap[state.dressType] || 'kurti';
-  const fabric = fabricMap[(state.fibre && state.fibre.id) || 'silk'] || 'silk';
-  const color = colorMap[(state.color && state.color.name) || 'Royal Navy'] || 'royal';
-
-  const neckVal = (document.getElementById('custom-neckline')?.value || '');
-  let neck = 'round';
-  if (/sweetheart/i.test(neckVal)) neck = 'sweet';
-  else if (/v-neck|deep v/i.test(neckVal)) neck = 'v';
-  else if (/boat/i.test(neckVal)) neck = 'boat';
-  else if (/square/i.test(neckVal)) neck = 'square';
-  else if (/scoop/i.test(neckVal)) neck = 'scoop';
-  else if (/high|mandarin|collar|queen anne/i.test(neckVal)) neck = 'high';
-
-  const sleeveVal = (document.getElementById('custom-sleeve')?.value || '');
-  let sleeve = 'short';
-  if (/sleeveless/i.test(sleeveVal)) sleeve = 'none';
-  else if (/full/i.test(sleeveVal)) sleeve = 'full';
-  else sleeve = 'short';
-
-  const extras = (state.equipped || []).slice(0, 10).map(n => {
-    const s = String(n).toLowerCase();
-    if (s.includes('potli')) return 'potli';
-    if (s.includes('dupatta') || s.includes('scarf') || s.includes('veil')) return 'dupatta';
-    if (s.includes('jhumka') || s.includes('earring')) return 'jhumka';
-    return null;
-  }).filter(Boolean);
-
-  return { garment, fabric, color, neck, sleeve, border: 'plain', extras };
-}
-
-function buildOrderSummary() {
-  const totals = computeOrderTotals();
-  const items = state.cart.map(i => `${i.title || i.name || 'Item'} x${i.qty || 1} ($${i.usd || 0} / ₹${Number(i.inr || 0).toLocaleString('en-IN')})`).join('; ');
-  const equipped = (state.equipped && state.equipped.length) ? ` | Accessories: ${state.equipped.join(', ')}` : '';
-  const summary = `${state.dressType} in ${state.fibre?.name || ''} (${state.color?.name || ''})${equipped} | Cart: ${items}`.trim();
-  return { summary: summary.slice(0, 500), price: totals.subtotalINR, days: totals.days };
-}
-
-async function submitOrder() {
-  if (!state.cart.length) { showToast('Your bag is empty. Add an item to place an order.'); return; }
-
-  const name = (document.getElementById('cust-name')?.value || '').trim();
-  const phone = (document.getElementById('cust-phone')?.value || '').trim();
-  const date = (document.getElementById('cust-date')?.value || '').trim();
-  const noteText = (document.getElementById('cust-note')?.value || '').trim();
-
-  if (!name) { showToast('Please enter your full name.'); document.getElementById('cust-name')?.focus(); return; }
-  const digits = phone.replace(/\D/g, '');
-  if (digits.length < 10 || digits.length > 15) { showToast('Please enter a valid phone number (10-15 digits).'); document.getElementById('cust-phone')?.focus(); return; }
-
-  const design = buildOrderDesign();
-  const { summary, price, days } = buildOrderSummary();
-  const cartLine = 'Cart: ' + state.cart.map(i => `${i.title || i.name} x${i.qty || 1}`).join(', ');
-  const note = [noteText, cartLine].filter(Boolean).join(' | ').slice(0, 2000);
-
-  const payload = { name, phone, date, note, design, summary, price, days };
-
+// POST to the backend. Returns the reply, or null after telling the user what went wrong.
+async function postJson(url, payload, button) {
+  button.disabled = true;
   try {
-    const res = await fetch('/api/order', {
+    const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
     const data = await res.json().catch(() => ({}));
-    if (res.ok && data && data.ok) {
-      showToast('Order saved successfully! We will contact you soon.');
-    } else {
-      showToast((data && data.error) ? data.error : 'Could not save order. Please try again.');
-    }
+    if (res.ok && data.id) return data;
+    showToast(data.error || 'Something went wrong. Please try again.');
   } catch (e) {
-    showToast('Could not connect to server. Please try again.');
+    showToast('Could not reach the server. Please check your connection and try again.');
+  } finally {
+    button.disabled = false;
   }
+  return null;
+}
+
+async function submitOrder(button) {
+  if (!state.cart.length) return showToast('Your bag is empty.');
+  const who = customerDetails();
+  if (!who) return;
+  state.requestId = state.requestId || newId();
+  const sent = [...state.cart];
+  const data = await postJson('/api/order', { ...who, requestId: state.requestId, items: sent }, button);
+  if (!data) return;
+  state.cart = state.cart.filter(i => !sent.includes(i));
+  renderCart();
+  showToast(`Order received! Your reference is ${data.id}`);
+}
+
+async function bookConsultation(button) {
+  const who = customerDetails();
+  if (!who) return;
+  const data = await postJson('/api/consultation', { ...who, requestId: newId() }, button);
+  if (data) showToast(`Consultation requested. Your reference is ${data.id}`);
 }
 
 renderTryOnControls();
@@ -1283,7 +1232,6 @@ renderAccessories();
 renderArrivals();
 renderCollections();
 renderFabricShowcase();
-renderDressTypeResults();
 renderCart();
 </script>
 </body>
