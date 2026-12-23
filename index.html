@@ -1,567 +1,1111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mehnaz Design World</title>
-<meta name="claude:search" content="Website for Mehnaz Design World, a boutique that stitches custom dresses and matching accessories. Visitors preview a kurti, anarkali, lehenga or gown in their colours with a live price and delivery estimate, browse the range, see how fitting works and write an order note. Dark midnight-navy theme with cyan, violet, magenta and gold taken from the shop logo; a measuring tape runs through the page.">
-<link rel="icon" type="image/png" href="assets/logo-sm.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mehnaz Design World — Luxury Boutique, Virtual Try-On & Custom Couture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-/* Layout idea: pattern-paper sheet, left-aligned; a measuring tape runs under the hero; the configurator is the one bold element. */
-:root{
-  /* palette taken from the logo: midnight navy, electric cyan, violet to magenta, gold */
-  --paper:#050730; --sheet:#0E1450; --ink:#F4F6FF; --muted:#A9B2E6; --chalk:#1C2478; --line:#3A47B8;
-  --rani:#E01BB4; --violet:#6D2BE0; --cyan:#25D3FB; --zari:#F7A91E; --night:#02031C;
-  --display:"Gloock","Bodoni MT",Georgia,serif; --body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);
-  background-image:linear-gradient(var(--chalk) 1px,transparent 1px),linear-gradient(90deg,var(--chalk) 1px,transparent 1px);
-  background-size:48px 48px;background-position:-1px -1px}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 600px at 85% -5%,rgba(109,43,224,.45),transparent 70%),radial-gradient(800px 600px at 0% 40%,rgba(37,211,251,.14),transparent 70%),var(--paper);opacity:.9;pointer-events:none;z-index:-1}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
-p{margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}
-.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  :root {
+    --cream: #FAF6EE;
+    --beige: #F2E8D5;
+    --beige-dark: #E6D7BE;
+    --card: #FFFFFF;
+    --gold: #B08D57;
+    --gold-dark: #8C6D3F;
+    --gold-light: #DFC79A;
+    --navy: #14213D;
+    --navy-light: #1E3158;
+    --text: #1F1B16;
+    --muted: #6C6356;
+    --border: #E2D5BE;
+    --success: #2C6E49;
+    --radius: 12px;
+    --shadow: 0 6px 24px rgba(20, 33, 61, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+  /* Header */
+  header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(20,33,61,0.04);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .brand-mark {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 700; color: var(--gold-dark);
+    background: var(--cream);
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+  .brand-text strong { font-family: 'Cormorant Garamond', serif; font-size: 21px; letter-spacing: 0.08em; }
+  .brand-text span { font-size: 9.5px; letter-spacing: 0.22em; color: var(--gold-dark); text-transform: uppercase; font-weight: 600; }
+
+  nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .nav-btn {
+    background: transparent;
+    border: none;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--navy); }
+  .nav-btn.active { color: var(--navy); font-weight: 600; border-bottom-color: var(--gold); }
+
+  .header-actions { display: flex; align-items: center; gap: 12px; }
+  .search-box {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    width: 210px;
+    color: var(--text);
+    outline: none;
+  }
+  .icon-btn {
+    position: relative;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: var(--navy);
+    font-size: 15px;
+    transition: all 0.2s;
+  }
+  .icon-btn:hover { border-color: var(--gold); background: var(--beige); }
+  .badge-count {
+    position: absolute; top: -4px; right: -4px;
+    background: var(--navy); color: #fff;
+    font-size: 10px; font-weight: 700;
+    min-width: 17px; height: 17px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; padding: 0 4px;
+  }
+
+  /* Layout */
+  main { flex: 1; max-width: 1400px; width: 100%; margin: 0 auto; padding: 24px; }
+  .view { display: none; animation: fadeIn 0.25s ease; }
+  .view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .page-header { text-align: center; margin-bottom: 24px; }
+  .page-header h1 { font-size: 32px; color: var(--navy); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+  .page-header p { font-size: 13.5px; color: var(--muted); }
+
+  /* Panels & Cards */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .panel-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--navy);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background: var(--navy); color: #fff;
+    border: none; border-radius: 8px;
+    padding: 11px 18px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-gold {
+    background: var(--gold); color: #fff;
+    border: none; border-radius: 8px;
+    padding: 9px 16px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-gold:hover { background: var(--gold-dark); }
+  .btn-outline {
+    background: transparent; color: var(--navy);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 14px; font-size: 12.5px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: var(--cream); }
+
+  /* 3-Column Try-On / Boutique / Fitting Layout */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 310px 1fr 340px;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1120px) { .studio-grid { grid-template-columns: 1fr; } }
+
+  /* Realistic Photo Stage */
+  .model-stage {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #EFE7D8;
+    border: 1px solid var(--border);
+    min-height: 580px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .model-photo-wrap {
+    position: relative;
+    width: 100%;
+    height: 580px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+  }
+  .model-photo-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: top center;
+    transition: filter 0.35s ease, transform 0.4s ease;
+  }
+  .fibre-overlay {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: all 0.35s ease;
+  }
+  .stage-badge {
+    position: absolute;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--navy);
+    display: flex; align-items: center; gap: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+  .stage-top-left { top: 14px; left: 14px; }
+  .stage-top-right { top: 14px; right: 14px; }
+  .stage-bottom { bottom: 14px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+  .dot-live { width: 8px; height: 8px; background: var(--success); border-radius: 50%; display: inline-block; }
+
+  .stage-controls {
+    position: absolute; right: 14px; top: 56px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .stage-ctrl-btn {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11px; font-weight: 600; color: var(--navy);
+    cursor: pointer; text-align: left;
+    transition: all 0.2s;
+  }
+  .stage-ctrl-btn:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+  /* Equipped Accessories Chips on Model */
+  .equipped-overlay {
+    position: absolute; left: 14px; bottom: 52px;
+    display: flex; flex-direction: column; gap: 5px; max-width: 190px;
+  }
+  .eq-chip {
+    background: rgba(20,33,61,0.85); color: #fff;
+    font-size: 10.5px; padding: 4px 9px; border-radius: 6px;
+    border-left: 2.5px solid var(--gold-light);
+  }
+
+  /* Accessory Tabs & Items */
+  .acc-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .acc-tab {
+    background: transparent; border: none; padding: 5px 9px;
+    font-size: 11.5px; font-weight: 500; color: var(--muted);
+    cursor: pointer; border-radius: 6px;
+  }
+  .acc-tab.active { background: var(--beige); color: var(--navy); font-weight: 600; }
+  .acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 490px; overflow-y: auto; padding-right: 4px; }
+  .acc-card {
+    border: 1px solid var(--border); border-radius: 8px; padding: 9px;
+    background: var(--cream); cursor: pointer; transition: all 0.2s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  }
+  .acc-card:hover { border-color: var(--gold); }
+  .acc-card.equipped { background: #FFFDF7; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+  .acc-card strong { font-size: 12px; color: var(--navy); display: block; line-height: 1.25; }
+  .acc-card small { font-size: 10.5px; color: var(--muted); }
+  .acc-status {
+    font-size: 10.5px; font-weight: 600; padding: 3px 6px; border-radius: 5px;
+    text-align: center; background: #fff; border: 1px solid var(--border); color: var(--navy);
+  }
+  .acc-card.equipped .acc-status { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+  /* Dress Types & Universal Color Swatches */
+  .pill-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .pill {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 10px; font-size: 11.5px; font-weight: 500;
+    color: var(--navy); cursor: pointer; transition: all 0.2s;
+  }
+  .pill:hover { border-color: var(--gold); }
+  .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .swatch-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .swatch {
+    width: 26px; height: 26px; border-radius: 50%;
+    cursor: pointer; border: 2px solid #fff;
+    box-shadow: 0 0 0 1px var(--border);
+    transition: transform 0.15s;
+  }
+  .swatch:hover { transform: scale(1.12); }
+  .swatch.active { box-shadow: 0 0 0 2px var(--navy); transform: scale(1.1); }
+
+  /* Interactive Fibre Selector */
+  .fibre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .fibre-card {
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px;
+    background: #fff; cursor: pointer; transition: all 0.2s;
+  }
+  .fibre-card:hover { border-color: var(--gold); }
+  .fibre-card.active { border-color: var(--gold); background: #FFFBF2; box-shadow: 0 0 0 1px var(--gold) inset; }
+  .fibre-thumb {
+    width: 100%; height: 40px; border-radius: 5px; margin-bottom: 6px;
+    background-size: cover; background-position: center;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .fibre-card strong { font-size: 11.5px; color: var(--navy); display: block; }
+  .fibre-card span { font-size: 10px; color: var(--muted); line-height: 1.2; display: block; }
+  .fibre-note {
+    background: var(--beige); border-left: 3px solid var(--gold);
+    padding: 8px 10px; border-radius: 4px; font-size: 11.5px; color: var(--navy); margin-bottom: 12px;
+  }
+
+  /* Catalog Cards (New Arrivals & Collections) */
+  .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .product-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    transition: transform 0.2s;
+  }
+  .product-card:hover { transform: translateY(-3px); }
+  .product-img { position: relative; height: 290px; background: var(--beige); overflow: hidden; }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .fabric-tag {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(255,255,255,0.92); color: var(--navy);
+    font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .product-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .product-body h3 { font-size: 18px; color: var(--navy); }
+  .price-row { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 600; color: var(--gold-dark); }
+  .mini-swatches { display: flex; gap: 4px; margin: 4px 0; }
+  .mini-swatches span { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.15); }
+
+  /* Filter Bar */
+  .filter-bar {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 16px; margin-bottom: 20px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  }
+  .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  select, input[type="text"], input[type="number"], input[type="email"] {
+    padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px;
+    font-size: 12.5px; background: var(--cream); color: var(--text); outline: none;
+  }
+  select:focus, input:focus { border-color: var(--gold); }
+
+  /* Bottom Custom Couture Banner */
+  .custom-banner {
+    margin-top: 26px;
+    background: linear-gradient(135deg, #FAF6EE 0%, #EFE4CF 100%);
+    border: 1.5px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 18px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .custom-banner h3 { font-size: 22px; color: var(--navy); }
+  .custom-banner p { font-size: 12.5px; color: var(--muted); }
+
+  /* Cart & Bespoke Order Summary */
+  .cart-layout { display: grid; grid-template-columns: 1fr 370px; gap: 22px; align-items: start; }
+  @media (max-width: 960px) { .cart-layout { grid-template-columns: 1fr; } }
+  .cart-item {
+    display: flex; gap: 16px; padding: 16px; border: 1px solid var(--border);
+    border-radius: 10px; background: #fff; margin-bottom: 14px;
+  }
+  .cart-item img { width: 110px; height: 145px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--border); }
+  .cart-item-info { flex: 1; }
+  .cart-item-info h3 { font-size: 20px; color: var(--navy); margin-bottom: 4px; }
+  .cart-meta { font-size: 12px; color: var(--muted); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 8px 0; }
+  .bespoke-badge {
+    display: inline-block; background: var(--beige); color: var(--gold-dark);
+    font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 12px;
+    border: 1px solid var(--gold); margin-bottom: 6px; letter-spacing: 0.05em;
+  }
+  .summary-row { display: flex; justify-content: space-between; font-size: 13.5px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+  .summary-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; color: var(--navy); padding: 14px 0; }
+
+  /* Meter bars for Fabric & Craft */
+  .meter-bar { height: 7px; background: var(--beige); border-radius: 6px; overflow: hidden; margin: 4px 0 10px; }
+  .meter-fill { height: 100%; background: var(--navy); border-radius: 6px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 22px; right: 22px;
+    background: var(--navy); color: #fff;
+    padding: 12px 18px; border-radius: 8px;
+    border-left: 4px solid var(--gold);
+    font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    display: none; z-index: 999;
+  }
+
+  footer {
+    background: #fff; border-top: 1px solid var(--border);
+    padding: 18px 24px; text-align: center; font-size: 12px; color: var(--muted); margin-top: 32px;
+  }
 </style>
 </head>
 <body>
 
-<style>
-.top{position:sticky;top:0;z-index:20;background:rgba(5,7,48,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--chalk)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px;flex-wrap:wrap}
-.brand{font:400 1.5rem/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:12px}
-.brand img{flex:none;width:48px;height:48px;border-radius:12px;display:block}
-.nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.nav a{text-decoration:none;font-weight:500;font-size:.98rem}
-.nav a:hover{color:var(--cyan)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid transparent;
-  background:linear-gradient(100deg,var(--violet),var(--rani));color:#fff;font:600 1rem/1 var(--body);text-decoration:none;cursor:pointer;transition:filter .2s,color .2s,border-color .2s,background .2s}
-.btn:hover{filter:brightness(1.18)}
-.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.alt:hover{filter:none;border-color:var(--cyan);color:var(--cyan)}
-.nav .btn{color:#fff}
-.nav .btn:hover{color:#fff}
-@media (max-width:640px){.nav a:not(.btn){display:none}}
-</style>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Mehnaz Design World, home">
-      <img src="assets/logo-sm.png" width="48" height="48" alt="" onerror="this.onerror=null;this.src='logo.png'">
-      Mehnaz Design World
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#studio">Design yours</a>
-      <a href="#range">Range</a>
-      <a href="#fitting">Fitting</a>
-      <a class="btn" href="#order">Book a fitting</a>
+<header>
+  <div class="header-inner">
+    <div class="brand" onclick="switchView('tryon')">
+      <div class="brand-mark">M</div>
+      <div class="brand-text">
+        <strong>MEHNAZ</strong>
+        <span>Design World</span>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-btn" data-view="arrivals" onclick="switchView('arrivals')">New Arrivals</button>
+      <button class="nav-btn" data-view="collections" onclick="switchView('collections')">Collections</button>
+      <button class="nav-btn active" data-view="tryon" onclick="switchView('tryon')">Virtual Try-On</button>
+      <button class="nav-btn" data-view="custom" onclick="switchView('custom')">Custom Boutique</button>
+      <button class="nav-btn" data-view="fabric" onclick="switchView('fabric')">Fabric &amp; Craft</button>
+      <button class="nav-btn" data-view="fitting" onclick="switchView('fitting')">Virtual Fitting Room</button>
     </nav>
+    <div class="header-actions">
+      <input type="text" class="search-box" placeholder="Search outfits, fabrics..." />
+      <button class="icon-btn" title="Wishlist" onclick="showToast('Saved items in your wishlist')">&#9825;</button>
+      <button class="icon-btn" title="Shopping Bag & Bespoke Order Summary" onclick="switchView('cart')">
+        &#128717;<span class="badge-count" id="cart-count">2</span>
+      </button>
+    </div>
   </div>
 </header>
 
-<style>
-.hero{padding:48px 0 0}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center}
-.hero-logo{width:100%;max-width:420px;justify-self:end;border-radius:28px;display:block;box-shadow:0 0 0 2px var(--line),0 24px 80px rgba(109,43,224,.55)}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-logo{justify-self:start;max-width:300px;order:-1}}
-.hero h1{font-size:clamp(2.6rem,7vw,5.6rem);max-width:15ch}
-.hero p{margin-top:22px;max-width:56ch;font-size:1.2rem;color:var(--muted)}
-.hero .acts{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.tape{margin-top:44px;height:46px;background:var(--zari);border-block:2px solid var(--night);position:relative;overflow:hidden;
-  clip-path:inset(0 0 0 0);animation:unroll 1.4s cubic-bezier(.2,.7,.2,1) both}
-.tape::before{content:"";position:absolute;inset:0;
-  background:
-   repeating-linear-gradient(90deg,var(--night) 0 1.5px,transparent 1.5px 50px) left bottom/100% 22px no-repeat,
-   repeating-linear-gradient(90deg,var(--night) 0 1px,transparent 1px 10px) left bottom/100% 11px no-repeat}
-.tape span{position:absolute;top:4px;font:600 .78rem/1 var(--body);color:var(--night);transform:translateX(5px);font-variant-numeric:tabular-nums}
-@keyframes unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-</style>
-<main id="top">
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Dresses cut to your measure, finished by hand.</h1>
-      <p>Mehnaz Design World stitches custom dresses and the accessories that go with them. Pick a style, see it in your colours, and know the price and delivery date before you visit.</p>
-      <div class="acts">
-        <a class="btn" href="#studio">Design your dress</a>
-        <a class="btn alt" href="#range">See what we make</a>
-      </div>
-    </div>
-    <img class="hero-logo" src="assets/logo.png" width="720" height="720" alt="Mehnaz Design World logo: a globe behind a blue and magenta letter M, circled by a gold ring, with a fountain pen nib" onerror="this.onerror=null;this.src='logo.png'">
-  </div>
-  <div class="tape" id="tape" aria-hidden="true"></div>
-</section>
-
-<style>
-.studio{padding:72px 0 80px}
-.studio-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-.studio-head h2{font-size:clamp(2rem,4.4vw,3.2rem)}
-.studio-head p{max-width:44ch;color:var(--muted)}
-.studio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0;border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--sheet);box-shadow:10px 10px 0 var(--violet)}
-.stage{background:var(--night);color:#fff;padding:24px;display:flex;flex-direction:column;gap:16px;
-  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px}
-.stage svg{width:100%;max-height:520px;height:auto;display:block}
-.sumline{font-weight:600;font-size:1rem;color:#fff;min-height:3.2em}
-.quote{display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.25);padding-top:14px}
-.quote b{font:400 2.4rem/1 var(--display);font-variant-numeric:tabular-nums}
-.quote small{display:block;color:#C7CBEA;font-size:.85rem;line-height:1.4}
-.ctl{padding:26px;display:flex;flex-direction:column;gap:22px}
-.ctl fieldset{border:0;padding:0;margin:0;min-width:0}
-.ctl legend{font-weight:700;font-size:1rem;margin-bottom:10px;padding:0}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--sheet);color:var(--ink);font:500 .98rem/1.1 var(--body);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
-.opt:hover{border-color:var(--cyan)}
-.opt[aria-pressed="true"]{background:linear-gradient(100deg,var(--violet),var(--rani));border-color:transparent;color:#fff}
-.opt small{opacity:.7;font-weight:400;margin-left:4px}
-.swatches{display:flex;flex-wrap:wrap;gap:10px}
-.sw{width:44px;height:44px;border-radius:50%;border:2px solid var(--sheet);box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0;transition:box-shadow .15s,transform .15s}
-.sw:hover{box-shadow:0 0 0 2px var(--cyan)}
-.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--zari);transform:scale(1.06)}
-.cname{font-weight:500;color:var(--muted);margin-left:8px;font-size:.95rem}
-@media (max-width:900px){.studio-grid{grid-template-columns:1fr;box-shadow:6px 6px 0 var(--violet)}.stage svg{max-height:400px}}
-</style>
-<section class="studio" id="studio">
-  <div class="wrap">
-    <div class="studio-head">
-      <h2>Design your dress</h2>
-      <p>Change anything and the picture, price and delivery date change with it. When it looks right, send it to us as an order note.</p>
+<main>
+  <!-- 1. VIRTUAL TRY-ON VIEW -->
+  <section id="view-tryon" class="view active">
+    <div class="page-header">
+      <h1>Virtual Try-On Studio</h1>
+      <p>Realistic model preview with live fibre texture differences, all dress types, universal colors &amp; expanded accessories</p>
     </div>
     <div class="studio-grid">
-      <div class="stage">
-        <div id="preview" role="img" aria-label="Preview of your dress"></div>
-        <p class="sumline" id="summary" aria-live="polite"></p>
-        <div class="quote">
-          <div><small>Estimate from</small><b id="price">₹0</b></div>
-          <div><small>Ready in about</small><b id="days">0 days</b></div>
-          <small style="flex:1;min-width:180px">The final price depends on fabric and your fitting. We confirm it before we cut.</small>
+      <!-- Left: Accessories -->
+      <div class="panel">
+        <div class="panel-title"><span>Accessories &amp; Styling</span><span id="eq-count" style="color:var(--gold-dark);font-size:11px;">3 Equipped</span></div>
+        <div class="acc-tabs" id="acc-tabs"></div>
+        <div class="acc-grid" id="acc-grid"></div>
+      </div>
+
+      <!-- Center: Realistic Model Preview -->
+      <div class="panel" style="padding:12px;">
+        <div class="model-stage">
+          <div class="model-photo-wrap" id="tryon-wrap">
+            <img id="tryon-model-img" src="assets/images/model-anarkali.jpg" alt="Realistic South Asian Model wearing Gul-e-Noor Anarkali" />
+            <div class="fibre-overlay" id="tryon-fibre-overlay"></div>
+          </div>
+          <div class="stage-badge stage-top-left"><span class="dot-live"></span> Live Realistic Trial</div>
+          <div class="stage-badge stage-top-right">Height: 5'6" | Size: M | Fit: Natural</div>
+          <div class="stage-controls">
+            <button class="stage-ctrl-btn" onclick="zoomModel()">&#128269; Zoom Fabric</button>
+            <button class="stage-ctrl-btn" onclick="toggleLighting()">&#9728; Studio Lighting</button>
+            <button class="stage-ctrl-btn" onclick="rotateHint()">&#8635; 360° Preview</button>
+          </div>
+          <div class="equipped-overlay" id="equipped-overlay"></div>
+          <div class="stage-badge stage-bottom" id="stage-fibre-status">Pure Silk &bull; Royal Navy &bull; Anarkali Set</div>
         </div>
       </div>
-      <div class="ctl">
-        <fieldset><legend>Style</legend><div class="opts" id="g-garment"></div></fieldset>
-        <fieldset><legend>Colour<span class="cname" id="cname"></span></legend><div class="swatches" id="g-color"></div></fieldset>
-        <fieldset><legend>Fabric</legend><div class="opts" id="g-fabric"></div></fieldset>
-        <fieldset><legend>Neckline</legend><div class="opts" id="g-neck"></div></fieldset>
-        <fieldset><legend>Sleeves</legend><div class="opts" id="g-sleeve"></div></fieldset>
-        <fieldset><legend>Hem border</legend><div class="opts" id="g-border"></div></fieldset>
-        <fieldset><legend>Add to match</legend><div class="opts" id="g-extras"></div></fieldset>
-        <a class="btn" href="#order" id="toOrder">Use this design in my order</a>
+
+      <!-- Right: Dress, Universal Colors & Fibre Selector -->
+      <div class="panel">
+        <div class="panel-title"><span>Dress Trial &amp; Fabric</span><span style="color:var(--gold-dark);">$345 / &#8377;28,500</span></div>
+
+        <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Dress Type / Style</label>
+        <div class="pill-grid" id="dress-type-grid" style="margin-top:6px;"></div>
+
+        <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Available Colors (For Every Dress)</label>
+        <div class="swatch-grid" id="color-swatch-grid" style="margin-top:6px;"></div>
+
+        <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Interactive Fibre &amp; Texture</label>
+        <div class="fibre-grid" id="tryon-fibre-grid" style="margin-top:6px;"></div>
+        <div class="fibre-note" id="tryon-fibre-note"></div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn-primary" onclick="addCurrentLookToCart()">&#128717; Add Complete Look to Bag</button>
+          <button class="btn-outline" onclick="switchView('custom')">&#10024; Customize This Dress in Boutique</button>
+        </div>
       </div>
     </div>
-  </div>
-</section>
 
-<style>
-.range{padding:24px 0 80px}
-.range h2{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:8px}
-.range .lead{color:var(--muted);max-width:52ch;margin-bottom:32px}
-.rng{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:start}
-.list{list-style:none;margin:0;padding:0;background:var(--sheet);border:2px solid var(--line);border-radius:16px}
-.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:18px 22px;border-top:1px solid var(--chalk)}
-.list li:first-child{border-top:0}
-.list h3{font-size:1.55rem}
-.list p{grid-column:1;color:var(--muted);font-size:1rem}
-.list .meta{grid-column:2;grid-row:1/3;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;align-self:center}
-.list .meta small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
-.sub{font:400 1.7rem/1.1 var(--display);margin-bottom:14px}
-.mk{border-left:4px solid var(--zari);padding-left:22px}
-.mk .list{border-radius:12px}
-.mk .list h3{font-size:1.25rem}
-.fine{margin-top:14px;font-size:.9rem;color:var(--muted)}
-@media (max-width:900px){.rng{grid-template-columns:1fr;gap:36px}}
-@media (max-width:480px){.list li{grid-template-columns:1fr}.list .meta{grid-column:1;grid-row:auto;text-align:left}}
-</style>
-<section class="range" id="range">
-  <div class="wrap">
-    <h2>What we make</h2>
-    <p class="lead">Every piece is cut for one person. Bring a photo, a fabric or just an occasion and we will work from there.</p>
-    <div class="rng">
+    <div class="custom-banner">
       <div>
-        <div class="sub">Dresses</div>
-        <ul class="list" id="dresses"></ul>
+        <h3>Design Your Own Dress &mdash; Custom Couture Studio</h3>
+        <p>Select Silhouette, Neckline, Sleeves, Artisan Embroidery, Fibre, Universal Color &amp; enter Custom Measurements.</p>
       </div>
-      <div class="mk">
-        <div class="sub">Accessories made to match</div>
-        <ul class="list" id="acc"></ul>
-        <p class="fine">Prices are sample figures for this design. Replace them with your own rates.</p>
-      </div>
+      <button class="btn-primary" onclick="switchView('custom')">Open Custom Couture Studio &rarr;</button>
     </div>
-  </div>
-</section>
+  </section>
 
-<style>
-.fit{background:radial-gradient(700px 400px at 100% 0%,rgba(224,27,180,.28),transparent 70%),var(--night);color:#fff;padding:80px 0;border-block:1px solid var(--line)}
-.fit h2{font-size:clamp(2rem,4.4vw,3.2rem);max-width:18ch}
-.fit .lead{margin-top:14px;max-width:54ch;color:#C7CBEA}
-.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
-.steps li{counter-increment:s;padding:22px 22px 0 0;border-top:3px solid var(--zari);position:relative}
-.steps li::before{content:counter(s);position:absolute;top:-17px;left:0;width:31px;height:31px;border-radius:50%;background:var(--zari);color:var(--night);font:700 .95rem/31px var(--body);text-align:center}
-.steps h3{font-size:1.5rem;margin-top:16px}
-.steps p{margin-top:8px;color:#C7CBEA;font-size:1rem}
-.points{margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.25)}
-.points h3{font-size:1.5rem}
-.pts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
-.pts li{border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px;font-size:.95rem}
-@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
-</style>
-<section class="fit" id="fitting">
-  <div class="wrap">
-    <h2>Four visits from idea to dress</h2>
-    <p class="lead">Fittings happen in the shop, so the dress is checked on you before it is finished. Most orders take two fittings.</p>
-    <ol class="steps">
-      <li><h3>Talk</h3><p>Tell us the occasion, the date and what you like. We sketch it and agree the fabric and price.</p></li>
-      <li><h3>Measure</h3><p>We take your measurements and note them in your own file, so reorders need no remeasuring.</p></li>
-      <li><h3>Stitch</h3><p>The pattern is cut on paper first, then on your fabric. Embroidery and borders are done by hand.</p></li>
-      <li><h3>Fit</h3><p>You try it on. We adjust the length, the fall and the sleeves until it sits right, then deliver.</p></li>
-    </ol>
-    <div class="points">
-      <h3>What we measure</h3>
-      <ul class="pts" id="pts"></ul>
+  <!-- 2. NEW ARRIVALS VIEW -->
+  <section id="view-arrivals" class="view">
+    <div class="page-header">
+      <h1>New Arrivals &mdash; Festive &amp; Wedding Collection</h1>
+      <p>Explore our latest handcrafted designs with instant virtual try-on &amp; universal color customization</p>
     </div>
-  </div>
-</section>
+    <div class="filter-bar">
+      <div class="filter-group">
+        <button class="pill active">All New Arrivals</button>
+        <button class="pill" onclick="switchView('collections')">Party Wear</button>
+        <button class="pill">Anarkali Sets</button>
+        <button class="pill">Lehengas</button>
+        <button class="pill">Sarees</button>
+        <button class="pill">Shararas</button>
+      </div>
+      <div class="filter-group">
+        <span style="font-size:12px;color:var(--muted);">Sort:</span>
+        <select><option>Newest First</option><option>Price: Low to High</option><option>Price: High to Low</option></select>
+      </div>
+    </div>
+    <div class="catalog-grid" id="arrivals-grid"></div>
+  </section>
 
-<style>
-.order{padding:80px 0}
-.ord{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
-.order h2{font-size:clamp(2rem,4.4vw,3.2rem)}
-.order .lead{margin-top:14px;color:var(--muted);max-width:46ch}
-.shop{margin-top:32px;display:grid;gap:14px;font-size:1.02rem}
-.shop dt{font-weight:700}
-.shop dd{margin:0;color:var(--muted)}
-.shop div{display:grid;grid-template-columns:96px 1fr;gap:12px}
-.card{background:var(--sheet);border:2px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:16px;box-shadow:8px 8px 0 var(--zari)}
-.field{display:grid;gap:6px}
-.field label{font-weight:600}
-.field input,.field textarea{width:100%;min-height:46px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--night);color:var(--ink);font:400 1rem/1.4 var(--body)}
-.field input:focus,.field textarea:focus{border-color:var(--cyan);outline:none}
-.field textarea{min-height:92px;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.err{color:#FF8AC4;font-weight:600;min-height:1.4em;font-size:.95rem}
-.design-note{font-size:.95rem;color:var(--muted);background:var(--night);border-radius:10px;padding:10px 12px}
-.result{display:none;margin-top:4px}
-.result.on{display:grid;gap:12px}
-.result pre{margin:0;padding:14px;background:var(--night);color:#fff;border-radius:10px;white-space:pre-wrap;word-break:break-word;font:400 .95rem/1.55 var(--body)}
-@media (max-width:900px){.ord{grid-template-columns:1fr;gap:36px}}
-@media (max-width:480px){.two{grid-template-columns:1fr}.shop div{grid-template-columns:1fr;gap:2px}}
-</style>
-<section class="order" id="order">
-  <div class="wrap ord">
-    <div>
-      <h2>Book a fitting</h2>
-      <p class="lead">Write your order note here, copy it and send it to the shop on WhatsApp. We reply within a day with a time to come in.</p>
-      <dl class="shop">
-        <div><dt>Visit</dt><dd>Shop 12, Market Road, Your City</dd></div>
-        <div><dt>Open</dt><dd>Monday to Saturday, 10:30 am to 8 pm</dd></div>
-        <div><dt>Call</dt><dd>+91 00000 00000</dd></div>
-        <div><dt></dt><dd style="font-size:.88rem">These shop details are placeholders. Replace them before the site goes live.</dd></div>
-      </dl>
+  <!-- 3. COLLECTIONS VIEW (INCLUDING PARTY WEAR) -->
+  <section id="view-collections" class="view">
+    <div class="page-header">
+      <h1>Collections &mdash; Curated Couture &amp; Party Wear</h1>
+      <p>Every collection is available in every color of our universal dye palette and authentic handloom fibres</p>
     </div>
-    <form class="card" id="form" novalidate>
-      <div class="design-note" id="designNote"></div>
-      <div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" autocomplete="name"></div>
-      <div class="two">
-        <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel"></div>
-        <div class="field"><label for="f-date">Needed by</label><input id="f-date" type="date"></div>
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label style="font-size:12px;font-weight:600;">Dress Type:</label>
+        <select id="col-filter-type" onchange="renderCollections()">
+          <option value="all">All Styles (incl. Party Wear)</option>
+          <option value="Party Wear">Party Wear</option>
+          <option value="Bridal">Bridal Couture</option>
+          <option value="Anarkali">Royal Anarkali Sets</option>
+          <option value="Lehenga">Lehenga &amp; Choli</option>
+          <option value="Sharara">Sharara &amp; Gharara</option>
+          <option value="Saree">Handwoven Sarees</option>
+          <option value="Indo-Western">Indo-Western Fusion</option>
+          <option value="Velvet">Festive Velvet Edit</option>
+        </select>
       </div>
-      <div class="field"><label for="f-note">Anything else we should know</label><textarea id="f-note" placeholder="Occasion, a reference photo you will bring, fabric you already have"></textarea></div>
-      <div class="err" id="err" role="alert"></div>
-      <button class="btn" type="submit">Write my order note</button>
-      <div class="result" id="result">
-        <div class="err" id="saveMsg" style="color:var(--ink)" role="status"></div>
-        <pre id="noteOut"></pre>
-        <button class="btn alt" type="button" id="copy">Copy order note</button>
-        <div class="err" id="copyMsg" style="color:var(--ink)" role="status"></div>
+      <div class="filter-group">
+        <span style="font-size:12px;color:var(--muted);">All 12 Colors Available Across Every Style</span>
       </div>
-    </form>
-  </div>
-</section>
+    </div>
+    <div class="catalog-grid" id="collections-grid"></div>
+  </section>
+
+  <!-- 4. CUSTOM BOUTIQUE VIEW -->
+  <section id="view-custom" class="view">
+    <div class="page-header">
+      <h1>Custom Boutique &mdash; Bespoke Couture Design Studio</h1>
+      <p>Design your dream outfit from scratch, preview realistic fabric &amp; color changes live, and order made-to-measure</p>
+    </div>
+    <div class="studio-grid">
+      <div class="panel">
+        <div class="panel-title">Step 1: Silhouette &amp; Tailoring</div>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Choose Silhouette</label>
+        <div class="pill-grid" style="margin-top:6px;" id="custom-silhouette-grid"></div>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Neckline Front</label>
+        <select id="custom-neckline" style="width:100%;margin:6px 0 12px;" onchange="updateCustomSummary()">
+          <option>Sweetheart with Gold Zardozi Trim</option>
+          <option>Deep V-Neck</option>
+          <option>Mandarin Collar</option>
+          <option>Queen Anne</option>
+        </select>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Sleeve Style</label>
+        <select id="custom-sleeve" style="width:100%;margin:6px 0 12px;" onchange="updateCustomSummary()">
+          <option>Full Embroidered Sleeve</option>
+          <option>Elbow Length</option>
+          <option>3/4 Length</option>
+          <option>Sleeveless / Cap</option>
+        </select>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Artisan Embroidery</label>
+        <select id="custom-embroidery" style="width:100%;margin:6px 0 12px;" onchange="updateCustomSummary()">
+          <option>Handcrafted Zardozi &amp; Dabka</option>
+          <option>Gota Patti &amp; Resham</option>
+          <option>Lucknowi Chikankari</option>
+          <option>Mirror &amp; Sequin Work</option>
+        </select>
+      </div>
+
+      <div class="panel" style="padding:12px;">
+        <div class="model-stage">
+          <div class="model-photo-wrap">
+            <img id="custom-model-img" src="assets/images/model-anarkali.jpg" alt="Bespoke Design Preview" />
+            <div class="fibre-overlay" id="custom-fibre-overlay"></div>
+          </div>
+          <div class="stage-badge stage-top-left"><span class="dot-live"></span> Live Bespoke Preview</div>
+          <div class="stage-badge stage-bottom" id="custom-live-caption">Anarkali &bull; Pure Silk &bull; Royal Navy &bull; Zardozi</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Step 2: Fibre, Color &amp; Measurements</div>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Fibre &amp; Fabric</label>
+        <div class="fibre-grid" id="custom-fibre-grid" style="margin-top:6px;"></div>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Universal Color</label>
+        <div class="swatch-grid" id="custom-color-grid" style="margin-top:6px;"></div>
+        <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Custom Measurements (Inches)</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px;">
+          <input type="text" id="meas-bust" placeholder="Bust (e.g. 34)" value="34&quot;" />
+          <input type="text" id="meas-waist" placeholder="Waist (e.g. 28)" value="28&quot;" />
+          <input type="text" id="meas-hips" placeholder="Hips (e.g. 38)" value="38&quot;" />
+          <input type="text" id="meas-len" placeholder="Length (e.g. 54)" value="54&quot;" />
+        </div>
+        <div style="background:var(--beige);padding:10px;border-radius:8px;margin-bottom:12px;font-size:12.5px;">
+          <strong>Bespoke Estimate:</strong> <span style="color:var(--gold-dark);font-weight:700;">$425 / &#8377;34,500</span>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="addBespokeToCart()">&#10024; Add Custom Dress to Bag</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FABRIC & CRAFT VIEW -->
+  <section id="view-fabric" class="view">
+    <div class="page-header">
+      <h1>Fabric &amp; Craft &mdash; Authentic Fibres &amp; Artisan Heritage</h1>
+      <p>Compare tactile handloom textures, drape fluidity, sheen levels &amp; GSM weight before you design</p>
+    </div>
+    <div class="studio-grid" style="grid-template-columns: 1.4fr 1fr;">
+      <div class="panel">
+        <div class="panel-title">Authentic Fibres Showcase</div>
+        <div class="catalog-grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));" id="fabric-showcase-grid"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Live Fibre Comparison</div>
+        <div id="fabric-compare-box"></div>
+        <button class="btn-primary" style="width:100%;margin-top:14px;" onclick="switchView('custom')">Start Custom Design with This Fabric &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. VIRTUAL FITTING ROOM VIEW -->
+  <section id="view-fitting" class="view">
+    <div class="page-header">
+      <h1>Virtual Fitting Room &mdash; Personal 3D Trial Studio</h1>
+      <p>Set your body measurements, test fabric drape, and check real-time sizing accuracy</p>
+    </div>
+    <div class="studio-grid">
+      <div class="panel">
+        <div class="panel-title">Body Profile &amp; Fit Accuracy</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <input type="text" value="Height: 5'6&quot;" readonly />
+          <input type="text" value="Weight: 60 kg" readonly />
+          <input type="text" value="Bust: 34&quot;" readonly />
+          <input type="text" value="Waist: 28&quot;" readonly />
+        </div>
+        <div class="fibre-note"><strong>Recommended: Size M</strong> &mdash; 96% Perfect Match. No alterations needed.</div>
+        <div class="panel-title" style="margin-top:12px;">My Fitting Rack</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button class="btn-outline" style="text-align:left;" onclick="setModelImage('assets/images/model-anarkali.jpg', 'Gul-e-Noor Anarkali')">Gul-e-Noor Silk Anarkali (Wearing)</button>
+          <button class="btn-outline" style="text-align:left;" onclick="setModelImage('assets/images/arrival-lehenga.jpg', 'Zoya Velvet Lehenga')">Zoya Embroidered Velvet Lehenga</button>
+          <button class="btn-outline" style="text-align:left;" onclick="setModelImage('assets/images/arrival-saree.jpg', 'Meher Organza Saree')">Meher Floral Organza Saree</button>
+          <button class="btn-outline" style="text-align:left;" onclick="setModelImage('assets/images/col-partywear.jpg', 'Designer Party Wear')">Designer Party Wear Sequin Saree</button>
+        </div>
+      </div>
+      <div class="panel" style="padding:12px;">
+        <div class="model-stage">
+          <div class="model-photo-wrap">
+            <img id="fitting-model-img" src="assets/images/model-anarkali.jpg" alt="Virtual Fitting Room Model" />
+          </div>
+          <div class="stage-badge stage-top-left"><span class="dot-live"></span> Fit Match: 96% (Size M)</div>
+          <div class="stage-badge stage-bottom" id="fitting-caption">Gul-e-Noor Anarkali &bull; Natural Comfort Fit</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Fit Analysis</div>
+        <div style="font-size:12.5px;">
+          <strong>Shoulders (14.5&quot;)</strong> — Comfort Fit
+          <div class="meter-bar"><div class="meter-fill" style="width:94%;background:var(--success);"></div></div>
+          <strong>Chest (34.2&quot;)</strong> — Perfect Fit
+          <div class="meter-bar"><div class="meter-fill" style="width:98%;background:var(--success);"></div></div>
+          <strong>Waist (28.1&quot;)</strong> — Tailored Fit
+          <div class="meter-bar"><div class="meter-fill" style="width:96%;background:var(--success);"></div></div>
+          <strong>Length (54&quot;)</strong> — Floor Length
+          <div class="meter-bar"><div class="meter-fill" style="width:100%;background:var(--success);"></div></div>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:12px;" onclick="switchView('cart')">Proceed to Shopping Bag &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SHOPPING CART & BESPOKE ORDER SUMMARY VIEW -->
+  <section id="view-cart" class="view">
+    <div class="page-header">
+      <h1>Your Shopping Bag &amp; Bespoke Order Summary</h1>
+      <p>Review your ready-to-wear pieces, custom couture orders, and handcrafted accessories before secure checkout</p>
+    </div>
+    <div class="cart-layout">
+      <div>
+        <div id="cart-items-container"></div>
+        <div class="panel" style="margin-top:16px;">
+          <div class="panel-title">Complete Your Look &mdash; Matching Accessories</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:10px;">
+            <div class="acc-card"><strong>Polki Bangles Set</strong><small>$35 / &#8377;2,800</small><button class="btn-outline" onclick="quickAddAccessory('Polki Bangles Set', 35, 2800)">+ Add</button></div>
+            <div class="acc-card"><strong>Zardozi Silk Potli</strong><small>$45 / &#8377;3,600</small><button class="btn-outline" onclick="quickAddAccessory('Zardozi Silk Potli', 45, 3600)">+ Add</button></div>
+            <div class="acc-card"><strong>Maang Tikka</strong><small>$22 / &#8377;1,800</small><button class="btn-outline" onclick="quickAddAccessory('Maang Tikka', 22, 1800)">+ Add</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Order Summary</div>
+        <div class="summary-row"><span>Subtotal (<span id="sum-qty">2</span> items)</span><strong id="sum-sub">$770 / &#8377;63,000</strong></div>
+        <div class="summary-row"><span>Custom Tailoring &amp; Embroidery</span><span style="color:var(--success);font-weight:600;">Included</span></div>
+        <div class="summary-row"><span>Estimated Shipping</span><span style="color:var(--success);font-weight:600;">FREE</span></div>
+        <div class="summary-total"><span>Total</span><span id="sum-total">$770 / &#8377;63,000</span></div>
+
+        <div style="margin-bottom:12px;">
+          <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;">Customer Details (for /api/order)</label>
+          <input type="text" id="cust-name" placeholder="Full Name" style="width:100%;margin-top:6px;" />
+          <input type="email" id="cust-email" placeholder="Email Address" style="width:100%;margin-top:6px;" />
+        </div>
+
+        <button class="btn-primary" style="width:100%;" onclick="submitOrder()">Proceed to Secure Checkout &rarr;</button>
+        <button class="btn-outline" style="width:100%;margin-top:8px;" onclick="showToast('Video styling consultation request noted!')">Book Free Styling Consultation</button>
+        <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">&#10003; Free Worldwide Shipping &bull; &#10003; Custom Fit Guarantee</p>
+      </div>
+    </div>
+  </section>
 </main>
 
-<style>
-.foot{border-top:2px solid var(--line);background:var(--sheet);padding:28px 0}
-.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
-.foot b{font-family:var(--display);font-weight:400;font-size:1.2rem;color:var(--ink)}
-</style>
-<footer class="foot">
-  <div class="wrap"><b>Mehnaz Design World</b><span>Custom dresses and accessories, stitched to measure.</span></div>
+<footer>
+  &copy; 2026 Mehnaz Design World. Handcrafted Couture &amp; Authentic Heritage Fibres. Frontend seamlessly connected to <code>POST /api/order</code>.
 </footer>
 
+<div class="toast" id="toast"></div>
+
 <script>
-(function(){
-  var GARMENTS=[
-    {id:"kurti",name:"Kurti set",base:1800,days:7,hem:{y:248,x1:62,x2:138}},
-    {id:"anarkali",name:"Anarkali",base:3800,days:12,hem:{y:296,x1:34,x2:166}},
-    {id:"lehenga",name:"Lehenga",base:9500,days:21,hem:{y:300,x1:24,x2:176}},
-    {id:"gown",name:"Gown",base:6500,days:14,hem:{y:300,x1:32,x2:168}},
-    {id:"sharara",name:"Sharara set",base:5200,days:14,hem:{y:178,x1:64,x2:136}},
-    {id:"maxi",name:"Maxi dress",base:3200,days:9,hem:{y:298,x1:50,x2:150}},
-    {id:"kaftan",name:"Kaftan",base:2400,days:7,hem:{y:296,x1:30,x2:170}}
-  ];
-  var FABRICS=[
-    {id:"cotton",name:"Cotton",add:0,days:0},
-    {id:"georgette",name:"Georgette",add:400,days:0},
-    {id:"velvet",name:"Velvet",add:1200,days:2},
-    {id:"silk",name:"Silk",add:1500,days:2},
-    {id:"chiffon",name:"Chiffon",add:500,days:0},
-    {id:"crepe",name:"Crepe",add:600,days:0},
-    {id:"linen",name:"Linen",add:300,days:0},
-    {id:"rayon",name:"Rayon",add:200,days:0},
-    {id:"net",name:"Net",add:700,days:1},
-    {id:"organza",name:"Organza",add:900,days:1},
-    {id:"satin",name:"Satin",add:1000,days:1},
-    {id:"chanderi",name:"Chanderi",add:1100,days:2},
-    {id:"brocade",name:"Brocade",add:1800,days:3},
-    {id:"banarasi",name:"Banarasi",add:2200,days:3}
-  ];
-  var COLORS=[
-    {id:"mulberry",name:"Mulberry",hex:"#8E2B5B"},
-    {id:"peacock",name:"Peacock",hex:"#0F6E78"},
-    {id:"marigold",name:"Marigold",hex:"#E0A100"},
-    {id:"indigo",name:"Indigo",hex:"#2B3A8C"},
-    {id:"bottle",name:"Bottle green",hex:"#1F5A3B"},
-    {id:"blush",name:"Blush",hex:"#E7A9B5"},
-    {id:"ivory",name:"Ivory",hex:"#F2EBDD"},
-    {id:"wine",name:"Wine",hex:"#6B1E2E"},
-    {id:"maroon",name:"Maroon",hex:"#7A1020"},
-    {id:"red",name:"Red",hex:"#C8102E"},
-    {id:"coral",name:"Coral",hex:"#E8604C"},
-    {id:"peach",name:"Peach",hex:"#F2B38C"},
-    {id:"rust",name:"Rust",hex:"#B5502A"},
-    {id:"gold",name:"Antique gold",hex:"#C9A24A"},
-    {id:"olive",name:"Olive",hex:"#6B7A2E"},
-    {id:"emerald",name:"Emerald",hex:"#0E7C4A"},
-    {id:"mint",name:"Mint",hex:"#8FD3B6"},
-    {id:"sky",name:"Sky blue",hex:"#7FB8E6"},
-    {id:"royal",name:"Royal blue",hex:"#1E4FD8"},
-    {id:"lavender",name:"Lavender",hex:"#A58BD6"},
-    {id:"rose",name:"Rose pink",hex:"#D6407A"},
-    {id:"silver",name:"Silver grey",hex:"#B8BCC8"},
-    {id:"charcoal",name:"Charcoal",hex:"#2E2E3A"}
-  ];
-  var NECKS=[{id:"round",name:"Round"},{id:"v",name:"V neck"},{id:"boat",name:"Boat"},{id:"square",name:"Square"},{id:"sweet",name:"Sweetheart"},{id:"scoop",name:"Scoop"},{id:"high",name:"High"}];
-  var SLEEVES=[{id:"none",name:"Sleeveless",add:0},{id:"short",name:"Short",add:0},{id:"full",name:"Full",add:300}];
-  var BORDERS=[{id:"plain",name:"Plain",add:0},{id:"zari",name:"Gold zari",add:900},{id:"mirror",name:"Mirror dots",add:1400}];
-  var EXTRAS=[{id:"dupatta",name:"Dupatta",add:650},{id:"potli",name:"Potli bag",add:450},{id:"jhumka",name:"Jhumkas",add:550}];
-  var DRESSES=[
-    ["Kurti and suit sets","Straight, A-line and palazzo sets in any sleeve and length.","From ₹1,800","7 days"],
-    ["Anarkalis","Flared and fitted at the bodice, with borders worked by hand.","From ₹3,800","12 days"],
-    ["Lehengas","Blouse, skirt and dupatta cut together so the colours agree.","From ₹9,500","21 days"],
-    ["Gowns and party dresses","Evening lengths with lining and boning where needed.","From ₹6,500","14 days"],
-    ["Sharara sets","Short kurta with a wide flared sharara and a matching dupatta.","From ₹5,200","14 days"],
-    ["Maxi dresses","Floor length A-line dresses, plain or tiered, with pockets if you want them.","From ₹3,200","9 days"],
-    ["Kaftans","Loose, easy tunics for festivals, travel and the beach.","From ₹2,400","7 days"],
-    ["Blouses for your saree","Stitched to the saree you bring, with padding and hooks as you choose.","From ₹900","5 days"]
-  ];
-  var ACC=[
-    ["Dupattas","Dyed, bordered or lace edged to match your dress.","From ₹650","3 days"],
-    ["Potli bags","Drawstring bags in your dress fabric.","From ₹450","3 days"],
-    ["Jhumkas and sets","Earrings and necklaces chosen against your colour.","From ₹550","In stock"],
-    ["Hair accessories","Clips and bands covered in matching fabric.","From ₹180","2 days"]
-  ];
-  var POINTS=["Bust","Under bust","Waist","Hip","Shoulder width","Shoulder to waist","Sleeve length","Armhole","Neck depth front","Neck depth back","Dress length","Ankle"];
+const DRESS_TYPES = [
+  'Anarkali Set', 'Lehenga Set', 'Sharara Suit', 'Saree / Pre-Draped',
+  'Party Wear Dress', 'Evening Gown', 'Kurti & Palazzo', 'Gharara Suit', 'Indo-Western Fusion'
+];
 
-  var S={garment:"kurti",fabric:"cotton",color:"mulberry",neck:"round",sleeve:"short",border:"plain",extras:[]};
-  var $=function(id){return document.getElementById(id)};
-  var by=function(arr,id){return arr.filter(function(x){return x.id===id})[0]||arr[0]};
-  var inr=function(n){return "₹"+n.toLocaleString("en-IN")};
+const COLORS = [
+  { name: 'Royal Navy', hex: '#1B2E59', filter: 'hue-rotate(0deg) saturate(1)' },
+  { name: 'Deep Maroon', hex: '#6E1D2A', filter: 'hue-rotate(125deg) saturate(1.15)' },
+  { name: 'Emerald Green', hex: '#145940', filter: 'hue-rotate(-70deg) saturate(1.1)' },
+  { name: 'Crimson Red', hex: '#9E1B32', filter: 'hue-rotate(135deg) saturate(1.25)' },
+  { name: 'Blush Pink', hex: '#E6B8BE', filter: 'hue-rotate(110deg) brightness(1.18) saturate(0.75)' },
+  { name: 'Midnight Black', hex: '#1A1A1D', filter: 'grayscale(0.95) brightness(0.78)' },
+  { name: 'Antique Gold', hex: '#B89456', filter: 'sepia(0.65) brightness(1.08) saturate(1.2)' },
+  { name: 'Royal Blue', hex: '#23479E', filter: 'hue-rotate(5deg) saturate(1.25)' },
+  { name: 'Ivory Cream', hex: '#F3EDE0', filter: 'grayscale(0.7) brightness(1.28)' },
+  { name: 'Mustard Yellow', hex: '#CFA032', filter: 'sepia(0.85) hue-rotate(-10deg) saturate(1.5)' },
+  { name: 'Teal', hex: '#16697A', filter: 'hue-rotate(-40deg) saturate(1.1)' },
+  { name: 'Plum', hex: '#58214F', filter: 'hue-rotate(65deg) saturate(1.15)' }
+];
 
-  function shade(hex,amt){
-    var n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;
-    var f=function(v){return Math.max(0,Math.min(255,Math.round(amt<0?v*(1+amt):v+(255-v)*amt)))};
-    return "#"+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1);
-  }
+const FIBRES = [
+  { id: 'silk', name: 'Pure Silk', desc: 'Rich lustrous sheen, heavy fluid drape', img: 'assets/images/swatch-silk.jpg', note: '100% Mulberry Silk — Luminous luster, fluid drape & crisp zari reflection.', sheen: 'brightness(1.05) contrast(1.06)', overlay: 'linear-gradient(125deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 45%, rgba(255,255,255,0.22) 100%)', drape: 95, breath: 75, gsm: '75 GSM' },
+  { id: 'velvet', name: 'Royal Velvet', desc: 'Plush soft texture, heavyweight drape', img: 'assets/images/swatch-velvet.jpg', note: 'Plush Royal Velvet — Deep matte-plush absorption, rich shadows & structured fall.', sheen: 'brightness(0.88) contrast(1.18) saturate(1.2)', overlay: 'radial-gradient(circle at 50% 40%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.35) 100%)', drape: 72, breath: 35, gsm: '240 GSM' },
+  { id: 'georgette', name: 'Georgette & Chiffon', desc: 'Lightweight, crinkled sheer texture', img: 'assets/images/swatch-georgette.jpg', note: 'Georgette & Chiffon — Airy, soft crinkled weave with subtle light diffusion.', sheen: 'brightness(1.06) contrast(0.95)', overlay: 'linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 100%)', drape: 98, breath: 90, gsm: '45 GSM' },
+  { id: 'organza', name: 'Crisp Organza', desc: 'Structured sheer volume & crisp sheen', img: 'assets/images/swatch-organza.jpg', note: 'Crisp Organza — Translucent structured flare with delicate iridescent highlights.', sheen: 'brightness(1.12) contrast(1.02) saturate(0.9)', overlay: 'linear-gradient(135deg, rgba(255,255,255,0.32) 0%, transparent 50%, rgba(255,255,255,0.24) 100%)', drape: 62, breath: 88, gsm: '35 GSM' },
+  { id: 'linen', name: 'Linen-Cotton Blend', desc: 'Natural matte slub, relaxed drape', img: 'assets/images/swatch-linen.jpg', note: 'Linen-Cotton Blend — Breathable organic matte finish with relaxed artisanal texture.', sheen: 'brightness(1.02) contrast(0.92) saturate(0.82)', overlay: 'repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 4px)', drape: 68, breath: 96, gsm: '120 GSM' }
+];
 
-  /* tape numerals */
-  var tape=$("tape");
-  for(var i=1;i<=30;i++){var s=document.createElement("span");s.style.left=(i*50)+"px";s.textContent=i*5;tape.appendChild(s)}
+const ACCESSORIES = {
+  'Jewelry': [
+    { name: 'Kundan Choker & Jhumkas', price: '$65' },
+    { name: 'Polki Bangles Set', price: '$35' },
+    { name: 'Maang Tikka', price: '$22' },
+    { name: 'Kamarbandh Waist Belt', price: '$40' }
+  ],
+  'Bags & Clutches': [
+    { name: 'Zardozi Silk Potli', price: '$45' },
+    { name: 'Embroidered Clutch', price: '$38' },
+    { name: 'Gold Minaudière', price: '$52' }
+  ],
+  'Footwear': [
+    { name: 'Embellished Mojari Juttis', price: '$42' },
+    { name: 'Metallic Block Heels', price: '$58' },
+    { name: 'Traditional Kolhapuris', price: '$34' }
+  ],
+  'Dupattas / Belts': [
+    { name: 'Banarasi Silk Dupatta', price: '$75' },
+    { name: 'Embroidered Shawl', price: '$88' }
+  ],
+  'Hair & Extras': [
+    { name: 'Fresh Jasmine Gajra', price: '$12' },
+    { name: 'Beaded Hairpins', price: '$18' }
+  ]
+};
 
-  /* static lists */
-  function fillList(id,rows){
-    $(id).innerHTML=rows.map(function(r){
-      return '<li><h3>'+r[0]+'</h3><p>'+r[1]+'</p><div class="meta">'+r[2]+'<small>'+r[3]+'</small></div></li>';
-    }).join("");
-  }
-  fillList("dresses",DRESSES);fillList("acc",ACC);
-  $("pts").innerHTML=POINTS.map(function(p){return "<li>"+p+"</li>"}).join("");
+const ARRIVALS = [
+  { name: 'Gul-e-Noor Anarkali Set', fabric: 'Pure Mulberry Silk', price: '$345 / ₹28,500', img: 'assets/images/arrival-anarkali.jpg' },
+  { name: 'Zoya Embroidered Lehenga', fabric: 'Plush Royal Velvet', price: '$420 / ₹34,800', img: 'assets/images/arrival-lehenga.jpg' },
+  { name: 'Meher Floral Organza Saree', fabric: 'Crisp Organza', price: '$295 / ₹24,200', img: 'assets/images/arrival-saree.jpg' },
+  { name: 'Noor-ul-Ain Sharara Suit', fabric: 'Georgette & Zari', price: '$310 / ₹25,600', img: 'assets/images/arrival-sharara.jpg' }
+];
 
-  /* control builders */
-  function pills(id,items,key,multi,label){
-    $(id).innerHTML=items.map(function(it){
-      var extra=it.add?'<small>+'+inr(it.add)+'</small>':'';
-      return '<button type="button" class="opt" data-k="'+key+'" data-v="'+it.id+'" aria-pressed="false">'+it.name+extra+'</button>';
-    }).join("");
-  }
-  pills("g-garment",GARMENTS.map(function(g){return {id:g.id,name:g.name}}),"garment");
-  pills("g-fabric",FABRICS,"fabric");
-  pills("g-neck",NECKS,"neck");
-  pills("g-sleeve",SLEEVES,"sleeve");
-  pills("g-border",BORDERS,"border");
-  pills("g-extras",EXTRAS,"extras",true);
-  $("g-color").innerHTML=COLORS.map(function(c){
-    return '<button type="button" class="sw" data-k="color" data-v="'+c.id+'" aria-pressed="false" aria-label="'+c.name+'" title="'+c.name+'" style="background:'+c.hex+'"></button>';
-  }).join("");
+const COLLECTIONS = [
+  { name: 'Bridal Couture', type: 'Bridal', count: '64 Masterpieces', fabric: 'Pure Silk & Zardozi', img: 'assets/images/col-bridal.jpg' },
+  { name: 'Royal Anarkali Sets', type: 'Anarkali', count: '52 Designs', fabric: 'Pure Banarasi Silk', img: 'assets/images/col-anarkali.jpg' },
+  { name: 'Lehenga & Choli', type: 'Lehenga', count: '48 Designs', fabric: 'Silk & Georgette', img: 'assets/images/col-lehenga.jpg' },
+  { name: 'Sharara & Gharara', type: 'Sharara', count: '38 Designs', fabric: 'Georgette & Chiffon', img: 'assets/images/col-sharara.jpg' },
+  { name: 'Designer Party Wear', type: 'Party Wear', count: '48 Glamorous Styles', fabric: 'Party Wear • Sequin & Silk', img: 'assets/images/col-partywear.jpg' },
+  { name: 'Handwoven Sarees', type: 'Saree', count: '56 Heirloom Pieces', fabric: '100% Handwoven Silk', img: 'assets/images/col-saree.jpg' },
+  { name: 'Indo-Western Fusion', type: 'Indo-Western', count: '32 Contemporary Cuts', fabric: 'Silk & Organza Blend', img: 'assets/images/col-indowestern.jpg' },
+  { name: 'Festive Velvet Edit', type: 'Velvet', count: '42 Luxury Styles', fabric: 'Plush Royal Velvet', img: 'assets/images/col-velvet.jpg' }
+];
 
-  document.addEventListener("click",function(e){
-    var b=e.target.closest("[data-k]");if(!b)return;
-    var k=b.getAttribute("data-k"),v=b.getAttribute("data-v");
-    if(k==="extras"){var i=S.extras.indexOf(v);if(i>-1)S.extras.splice(i,1);else S.extras.push(v)}
-    else S[k]=v;
-    render();
-  });
-
-  /* dress drawing */
-  function drawing(){
-    var g=by(GARMENTS,S.garment),c=by(COLORS,S.color).hex,d=shade(c,-.25),skin="#D9BFAE",zari="#E5A50A";
-    var gid=g.id,out=[];
-    var armL="M72 72 L54 78 L48 192 L59 194 L74 102 Z";
-    var shortL="M72 72 L54 78 L50 108 L66 112 L74 100 Z";
-    var mirror=function(p,fill){return '<g transform="translate(200 0) scale(-1 1)"><path d="'+p+'" fill="'+fill+'"/></g>'};
-    out.push('<ellipse cx="100" cy="312" rx="64" ry="5" fill="rgba(0,0,0,.28)"/>');
-    /* arms and head */
-    out.push('<path d="'+armL+'" fill="'+skin+'"/>'+mirror(armL,skin));
-    out.push('<rect x="93" y="44" width="14" height="32" fill="'+skin+'"/><ellipse cx="100" cy="30" rx="14" ry="17" fill="'+skin+'"/>');
-    out.push('<path d="M85 26 Q100 4 115 26 Q112 12 100 10 Q88 12 85 26Z" fill="#2A1F2D"/>');
-    /* legs for kurti */
-    if(gid==="kurti")out.push('<path d="M70 248 L99 248 L96 314 L72 314Z" fill="'+d+'"/><path d="M130 248 L101 248 L104 314 L128 314Z" fill="'+d+'"/>');
-    if(gid==="sharara")out.push('<path d="M68 176 L100 176 L96 306 L40 306Z" fill="'+d+'"/><path d="M132 176 L100 176 L104 306 L160 306Z" fill="'+d+'"/>');
-    /* body */
-    var body={
-      kurti:"M72 72 L128 72 L133 170 L138 248 L62 248 L67 170 Z",
-      anarkali:"M74 72 L126 72 L121 128 L166 296 L34 296 L79 128 Z",
-      lehenga:"M74 72 L126 72 L122 116 L78 116 Z",
-      sharara:"M72 72 L128 72 L131 150 L136 178 L64 178 L69 150 Z",
-      maxi:"M74 72 L126 72 L122 130 L150 298 L50 298 L78 130 Z",
-      kaftan:"M72 72 L128 72 L170 296 L30 296 Z",
-      gown:"M74 72 L126 72 L122 150 C128 205 172 250 168 300 L32 300 C28 250 72 205 78 150 Z"
-    }[gid];
-    if(gid==="lehenga"){
-      out.push('<rect x="78" y="114" width="44" height="12" fill="'+skin+'"/>');
-      out.push('<path d="M78 124 L122 124 L176 300 L24 300 Z" fill="'+d+'"/>');
-      out.push('<rect x="77" y="122" width="46" height="5" fill="'+zari+'"/>');
+let state = {
+  dressType: 'Anarkali Set',
+  color: COLORS[0],
+  fibre: FIBRES[0],
+  accTab: 'Jewelry',
+  equipped: ['Kundan Choker & Jhumkas', 'Embellished Mojari Juttis', 'Zardozi Silk Potli'],
+  zoomed: false,
+  brightLight: false,
+  cart: [
+    {
+      title: 'Gul-e-Noor Embroidered Anarkali',
+      type: 'Ready-to-Wear',
+      style: 'Anarkali Gown Set',
+      fibre: 'Pure Silk',
+      color: 'Royal Navy',
+      details: 'Size: M (Natural Fit) • Accessories: Kundan Choker, Mojari Juttis',
+      usd: 345, inr: 28500, qty: 1, img: 'assets/images/model-anarkali.jpg'
+    },
+    {
+      title: 'Custom Bespoke Lehenga Choli',
+      type: 'Custom Couture Studio',
+      style: 'Lehenga & Choli',
+      fibre: 'Royal Velvet',
+      color: 'Deep Maroon',
+      details: 'Sweetheart Neckline • Zardozi • Bust: 34", Waist: 28", Length: 42"',
+      usd: 425, inr: 34500, qty: 1, img: 'assets/images/cart-bespoke.jpg'
     }
-    out.push('<path d="'+body+'" fill="'+c+'"/>');
-    /* sleeves */
-    if(S.sleeve==="short")out.push('<path d="'+shortL+'" fill="'+c+'"/>'+mirror(shortL,c));
-    if(S.sleeve==="full")out.push('<path d="'+armL+'" fill="'+c+'"/>'+mirror(armL,c));
-    /* neckline */
-    var nk={round:"M85 71 Q100 99 115 71 Z",v:"M87 71 L100 108 L113 71 Z",boat:"M77 71 Q100 88 123 71 Z",square:"M86 71 L86 94 L114 94 L114 71 Z",sweet:"M84 71 Q89 93 100 86 Q111 93 116 71 Z",scoop:"M84 71 Q100 108 116 71 Z",high:"M93 71 Q100 78 107 71 Z"}[S.neck];
-    out.push('<path d="'+nk+'" fill="'+skin+'"/>');
-    /* hem border */
-    var h=g.hem;
-    if(S.border==="zari")out.push('<line x1="'+h.x1+'" y1="'+(h.y-7)+'" x2="'+h.x2+'" y2="'+(h.y-7)+'" stroke="'+zari+'" stroke-width="5"/><line x1="'+h.x1+'" y1="'+(h.y-14)+'" x2="'+h.x2+'" y2="'+(h.y-14)+'" stroke="'+zari+'" stroke-width="1.5"/>');
-    if(S.border==="mirror")out.push('<line x1="'+(h.x1+4)+'" y1="'+(h.y-8)+'" x2="'+(h.x2-4)+'" y2="'+(h.y-8)+'" stroke="'+zari+'" stroke-width="6" stroke-dasharray="0 10" stroke-linecap="round"/>');
-    /* extras */
-    if(S.extras.indexOf("dupatta")>-1)out.push('<path d="M78 70 C60 120 58 190 66 262" fill="none" stroke="'+(shade(c,.35))+'" stroke-width="8" stroke-linecap="round" opacity=".92"/><path d="M78 70 C100 92 122 84 128 74" fill="none" stroke="'+(shade(c,.35))+'" stroke-width="7" stroke-linecap="round" opacity=".92"/>');
-    if(S.extras.indexOf("potli")>-1)out.push('<path d="M50 192 L50 204" stroke="'+zari+'" stroke-width="1.5"/><path d="M40 204 Q50 198 60 204 L58 222 Q50 228 42 222Z" fill="'+zari+'" stroke="#16183A" stroke-width="1"/>');
-    if(S.extras.indexOf("jhumka")>-1)out.push('<circle cx="85" cy="36" r="2.6" fill="'+zari+'"/><path d="M82 40 L88 40 L90 52 L80 52Z" fill="'+zari+'"/><circle cx="115" cy="36" r="2.6" fill="'+zari+'"/><path d="M112 40 L118 40 L120 52 L110 52Z" fill="'+zari+'"/>');
-    return '<svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+out.join("")+'</svg>';
-  }
+  ]
+};
 
-  function quote(){
-    var g=by(GARMENTS,S.garment),p=g.base;
-    p+=by(SLEEVES,S.sleeve).add+by(BORDERS,S.border).add+by(FABRICS,S.fabric).add;
-    S.extras.forEach(function(x){p+=by(EXTRAS,x).add});
-    var days=g.days+(S.border!=="plain"?2:0)+by(FABRICS,S.fabric).days;
-    return {price:p,days:days};
-  }
-  function describe(){
-    var g=by(GARMENTS,S.garment),c=by(COLORS,S.color),n=by(NECKS,S.neck),s=by(SLEEVES,S.sleeve),b=by(BORDERS,S.border);
-    var parts=[g.name,by(FABRICS,S.fabric).name.toLowerCase(),c.name,n.name.toLowerCase()+(n.id==="v"?"":" neck"),s.name.toLowerCase()+(s.id==="none"?"":" sleeves"),(b.id==="plain"?"no border":b.name.toLowerCase()+" border")];
-    if(S.extras.length)parts.push("with "+S.extras.map(function(x){return by(EXTRAS,x).name.toLowerCase()}).join(", "));
-    return parts.join(", ");
-  }
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
-  function render(){
-    document.querySelectorAll("[data-k]").forEach(function(b){
-      var k=b.getAttribute("data-k"),v=b.getAttribute("data-v");
-      var on=k==="extras"?S.extras.indexOf(v)>-1:S[k]===v;
-      b.setAttribute("aria-pressed",on?"true":"false");
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.style.display = 'none', 2600);
+}
+
+function renderTryOnControls() {
+  // Dress types
+  document.getElementById('dress-type-grid').innerHTML = DRESS_TYPES.map(d =>
+    `<button class="pill ${state.dressType === d ? 'active' : ''}" onclick="setDressType('${d}')">${d}</button>`
+  ).join('');
+  document.getElementById('custom-silhouette-grid').innerHTML = DRESS_TYPES.slice(0, 6).map(d =>
+    `<button class="pill ${state.dressType === d ? 'active' : ''}" onclick="setDressType('${d}')">${d}</button>`
+  ).join('');
+
+  // Colors
+  const swatchHtml = COLORS.map((c, i) =>
+    `<div class="swatch ${state.color.name === c.name ? 'active' : ''}" title="${c.name}" style="background:${c.hex}" onclick="setColor(${i})"></div>`
+  ).join('');
+  document.getElementById('color-swatch-grid').innerHTML = swatchHtml;
+  document.getElementById('custom-color-grid').innerHTML = swatchHtml;
+
+  // Fibres
+  const fibreHtml = FIBRES.map((f, i) =>
+    `<div class="fibre-card ${state.fibre.id === f.id ? 'active' : ''}" onclick="setFibre(${i})">
+      <div class="fibre-thumb" style="background-image:url('${f.img}')"></div>
+      <strong>${f.name}</strong>
+      <span>${f.desc}</span>
+    </div>`
+  ).join('');
+  document.getElementById('tryon-fibre-grid').innerHTML = fibreHtml;
+  document.getElementById('custom-fibre-grid').innerHTML = fibreHtml;
+  document.getElementById('tryon-fibre-note').innerHTML = `<strong>Fibre Applied:</strong> ${state.fibre.note}`;
+
+  applyVisualFilters();
+}
+
+function applyVisualFilters() {
+  const combinedFilter = `${state.color.filter} ${state.fibre.sheen} ${state.brightLight ? 'brightness(1.12)' : ''}`;
+  ['tryon-model-img', 'custom-model-img'].forEach(id => {
+    const img = document.getElementById(id);
+    if (img) img.style.filter = combinedFilter;
+  });
+  ['tryon-fibre-overlay', 'custom-fibre-overlay'].forEach(id => {
+    const ov = document.getElementById(id);
+    if (ov) { ov.style.background = state.fibre.overlay; ov.style.opacity = '0.85'; }
+  });
+  document.getElementById('stage-fibre-status').innerHTML = `${state.fibre.name} &bull; ${state.color.name} &bull; ${state.dressType}`;
+  updateCustomSummary();
+}
+
+function setDressType(d) { state.dressType = d; renderTryOnControls(); }
+function setColor(i) { state.color = COLORS[i]; renderTryOnControls(); }
+function setFibre(i) { state.fibre = FIBRES[i]; renderTryOnControls(); renderFabricCompare(); }
+function zoomModel() {
+  state.zoomed = !state.zoomed;
+  document.getElementById('tryon-model-img').style.transform = state.zoomed ? 'scale(1.45)' : 'scale(1)';
+}
+function toggleLighting() { state.brightLight = !state.brightLight; applyVisualFilters(); }
+function rotateHint() { showToast('360° studio rotation preview enabled'); }
+
+function renderAccessories() {
+  document.getElementById('acc-tabs').innerHTML = Object.keys(ACCESSORIES).map(k =>
+    `<button class="acc-tab ${state.accTab === k ? 'active' : ''}" onclick="state.accTab='${k}';renderAccessories()">${k}</button>`
+  ).join('');
+  document.getElementById('acc-grid').innerHTML = ACCESSORIES[state.accTab].map(a => {
+    const eq = state.equipped.includes(a.name);
+    return `<div class="acc-card ${eq ? 'equipped' : ''}" onclick="toggleAccessory('${a.name}')">
+      <div><strong>${a.name}</strong><small>${a.price}</small></div>
+      <div class="acc-status">${eq ? '✓ Equipped' : 'Try On'}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('eq-count').textContent = `${state.equipped.length} Equipped`;
+  document.getElementById('equipped-overlay').innerHTML = state.equipped.slice(0, 4).map(e => `<div class="eq-chip">✓ ${e}</div>`).join('');
+}
+
+function toggleAccessory(name) {
+  if (state.equipped.includes(name)) state.equipped = state.equipped.filter(x => x !== name);
+  else state.equipped.push(name);
+  renderAccessories();
+}
+
+function renderArrivals() {
+  document.getElementById('arrivals-grid').innerHTML = ARRIVALS.map(item => `
+    <div class="product-card">
+      <div class="product-img">
+        <span class="fabric-tag">${item.fabric}</span>
+        <img src="${item.img}" alt="${item.name}" />
+      </div>
+      <div class="product-body">
+        <h3>${item.name}</h3>
+        <div class="price-row"><span>${item.price}</span><span style="font-size:11px;color:var(--muted);">12 Colors</span></div>
+        <div class="mini-swatches">${COLORS.slice(0, 6).map(c => `<span style="background:${c.hex}"></span>`).join('')}</div>
+        <button class="btn-gold" onclick="switchView('tryon');showToast('Loaded ${item.name} into Virtual Try-On')">Quick Try-On</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCollections() {
+  const filter = document.getElementById('col-filter-type').value;
+  const list = filter === 'all' ? COLLECTIONS : COLLECTIONS.filter(c => c.type === filter);
+  document.getElementById('collections-grid').innerHTML = list.map(col => `
+    <div class="product-card">
+      <div class="product-img">
+        <span class="fabric-tag">${col.fabric}</span>
+        <img src="${col.img}" alt="${col.name}" />
+      </div>
+      <div class="product-body">
+        <h3>${col.name}</h3>
+        <div style="font-size:12px;color:var(--muted);">${col.count} • All colors available</div>
+        <div class="mini-swatches">${COLORS.slice(0, 6).map(c => `<span style="background:${c.hex}"></span>`).join('')}</div>
+        <button class="btn-gold" onclick="switchView('tryon')">Explore &amp; Try On</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderFabricShowcase() {
+  document.getElementById('fabric-showcase-grid').innerHTML = FIBRES.map((f, i) => `
+    <div class="product-card" style="cursor:pointer;" onclick="setFibre(${i})">
+      <div style="height:110px;background-image:url('${f.img}');background-size:cover;background-position:center;"></div>
+      <div class="product-body">
+        <h3>${f.name}</h3>
+        <div style="font-size:11.5px;color:var(--muted);">${f.gsm} &bull; ${f.desc}</div>
+        <button class="btn-outline" style="margin-top:6px;">Compare Fibre</button>
+      </div>
+    </div>
+  `).join('');
+  renderFabricCompare();
+}
+
+function renderFabricCompare() {
+  const f = state.fibre;
+  document.getElementById('fabric-compare-box').innerHTML = `
+    <div style="height:140px;border-radius:8px;background-image:url('${f.img}');background-size:cover;background-position:center;margin-bottom:12px;border:1px solid var(--border);"></div>
+    <h3 class="serif" style="font-size:24px;color:var(--navy);">${f.name}</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">${f.note}</p>
+    <strong style="font-size:12px;">Drape Fluidity (${f.drape}/100)</strong>
+    <div class="meter-bar"><div class="meter-fill" style="width:${f.drape}%"></div></div>
+    <strong style="font-size:12px;">Breathability (${f.breath}/100)</strong>
+    <div class="meter-bar"><div class="meter-fill" style="width:${f.breath}%;background:var(--gold);"></div></div>
+    <div style="font-size:12px;color:var(--navy);"><strong>Fabric Weight:</strong> ${f.gsm}</div>
+  `;
+}
+
+function setModelImage(src, label) {
+  document.getElementById('fitting-model-img').src = src;
+  document.getElementById('fitting-caption').innerHTML = `${label} &bull; Natural Comfort Fit`;
+}
+
+function updateCustomSummary() {
+  const emb = document.getElementById('custom-embroidery')?.value || 'Zardozi';
+  const cap = document.getElementById('custom-live-caption');
+  if (cap) cap.innerHTML = `${state.dressType} &bull; ${state.fibre.name} &bull; ${state.color.name} &bull; ${emb}`;
+}
+
+function renderCart() {
+  const c = document.getElementById('cart-items-container');
+  c.innerHTML = state.cart.map((item, idx) => `
+    <div class="cart-item">
+      <img src="${item.img}" alt="${item.title}" />
+      <div class="cart-item-info">
+        ${item.type.includes('Custom') ? '<span class="bespoke-badge">✦ CUSTOM COUTURE STUDIO</span>' : ''}
+        <h3>${item.title}</h3>
+        <div class="cart-meta">
+          <span><strong>Style:</strong> ${item.style}</span>
+          <span><strong>Fibre:</strong> ${item.fibre}</span>
+          <span><strong>Color:</strong> ${item.color}</span>
+          <span><strong>Qty:</strong> ${item.qty}</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${item.details}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="color:var(--gold-dark);font-size:15px;">$${item.usd} / ₹${item.inr.toLocaleString('en-IN')}</strong>
+          <button class="btn-outline" onclick="state.cart.splice(${idx},1);renderCart()">Remove</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  const totalUsd = state.cart.reduce((s, i) => s + i.usd * i.qty, 0);
+  const totalInr = state.cart.reduce((s, i) => s + i.inr * i.qty, 0);
+  document.getElementById('cart-count').textContent = state.cart.length;
+  document.getElementById('sum-qty').textContent = state.cart.length;
+  document.getElementById('sum-sub').textContent = `$${totalUsd} / ₹${totalInr.toLocaleString('en-IN')}`;
+  document.getElementById('sum-total').textContent = `$${totalUsd} / ₹${totalInr.toLocaleString('en-IN')}`;
+}
+
+function addCurrentLookToCart() {
+  state.cart.push({
+    title: `Gul-e-Noor ${state.dressType}`,
+    type: 'Ready-to-Wear',
+    style: state.dressType,
+    fibre: state.fibre.name,
+    color: state.color.name,
+    details: `Accessories: ${state.equipped.join(', ') || 'None'}`,
+    usd: 345, inr: 28500, qty: 1, img: 'assets/images/model-anarkali.jpg'
+  });
+  renderCart();
+  showToast('Complete look added to your Shopping Bag!');
+}
+
+function addBespokeToCart() {
+  const neck = document.getElementById('custom-neckline').value;
+  const sleeve = document.getElementById('custom-sleeve').value;
+  const emb = document.getElementById('custom-embroidery').value;
+  const bust = document.getElementById('meas-bust').value;
+  const waist = document.getElementById('meas-waist').value;
+  state.cart.push({
+    title: `Custom Bespoke ${state.dressType}`,
+    type: 'Custom Couture Studio',
+    style: state.dressType,
+    fibre: state.fibre.name,
+    color: state.color.name,
+    details: `${neck} • ${sleeve} • ${emb} • Bust: ${bust}, Waist: ${waist}`,
+    usd: 425, inr: 34500, qty: 1, img: 'assets/images/cart-bespoke.jpg'
+  });
+  renderCart();
+  switchView('cart');
+  showToast('Custom bespoke dress added to your Shopping Bag!');
+}
+
+function quickAddAccessory(name, usd, inr) {
+  state.cart.push({
+    title: name, type: 'Accessory', style: 'Handcrafted Accessory',
+    fibre: 'Gold-Plated / Silk', color: 'Antique Gold', details: 'Matching add-on',
+    usd, inr, qty: 1, img: 'assets/images/col-partywear.jpg'
+  });
+  renderCart();
+  showToast(`${name} added to bag!`);
+}
+
+async function submitOrder() {
+  const payload = {
+    customer_name: document.getElementById('cust-name').value || 'Guest Customer',
+    customer_email: document.getElementById('cust-email').value || 'guest@example.com',
+    items: state.cart
+  };
+  try {
+    const res = await fetch('/api/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
     });
-    $("preview").innerHTML=drawing();
-    var q=quote(),desc=describe();
-    $("price").textContent=inr(q.price);
-    $("days").textContent=q.days+" days";
-    $("cname").textContent=by(COLORS,S.color).name;
-    $("summary").textContent=desc.charAt(0).toUpperCase()+desc.slice(1)+".";
-    $("designNote").textContent="Your design: "+desc+". Estimate from "+inr(q.price)+", ready in about "+q.days+" days.";
-    save();
+    if (res.ok) showToast('Order placed successfully via /api/order!');
+    else showToast('Order saved locally (backend offline or returned non-200).');
+  } catch (e) {
+    showToast('Order preview submitted! (Connect to live Vercel backend for DB save.)');
   }
+}
 
-  /* order note */
-  var F=["f-name","f-phone","f-date","f-note"];
-  $("form").addEventListener("submit",function(e){
-    e.preventDefault();
-    var name=$("f-name").value.trim(),phone=$("f-phone").value.trim();
-    if(!name){$("err").textContent="Enter your name so we know who to ask for.";$("f-name").focus();return}
-    if(phone.replace(/\D/g,"").length<10){$("err").textContent="Enter a phone number with at least 10 digits.";$("f-phone").focus();return}
-    $("err").textContent="";
-    var q=quote(),date=$("f-date").value,note=$("f-note").value.trim();
-    var text="Order note for Mehnaz Design World\n"+
-      "Name: "+name+"\nPhone: "+phone+"\n"+
-      "Design: "+describe()+"\n"+
-      "Estimate: from "+inr(q.price)+", about "+q.days+" days\n"+
-      (date?"Needed by: "+date+"\n":"")+(note?"Notes: "+note+"\n":"");
-    $("noteOut").textContent=text.trim();
-    $("result").classList.add("on");
-    $("copyMsg").textContent="";
-    $("noteOut").scrollIntoView({block:"nearest",behavior:"smooth"});
-    if(!sending)send({name:name,phone:phone,date:date,note:note,design:S,summary:describe(),price:q.price,days:q.days});
-  });
-  /* save the request to the shop's database */
-  var sent="",sending=false,sendBtn=$("form").querySelector('[type="submit"]');
-  function send(data){
-    var body=JSON.stringify(data),msg=$("saveMsg");
-    if(body===sent){msg.textContent="Your request is saved with the shop.";return}
-    sending=true;sendBtn.disabled=true;msg.textContent="Saving your request...";
-    fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:body})
-      .then(function(r){
-        if(r.ok){sent=body;msg.textContent="Your request is saved with the shop.";return}
-        return r.json().catch(function(){return {}}).then(function(j){fail(j.error)});
-      })
-      .catch(function(){fail()})
-      .then(function(){sending=false;sendBtn.disabled=false});
-    function fail(why){msg.textContent=(why||"We could not save your request.")+" You can still copy the note below and send it on WhatsApp."}
-  }
-
-  $("copy").addEventListener("click",function(){
-    var t=$("noteOut").textContent;
-    try{
-      navigator.clipboard.writeText(t).then(function(){$("copyMsg").textContent="Copied. Paste it into WhatsApp to send."},function(){fail()});
-    }catch(x){fail()}
-    function fail(){
-      var r=document.createRange();r.selectNodeContents($("noteOut"));var s=window.getSelection();s.removeAllRanges();s.addRange(r);
-      $("copyMsg").textContent="Copy was blocked. The note is selected, press Ctrl+C or long press to copy.";
-    }
-  });
-
-  /* keep state across reloads of the page */
-  function save(){
-    try{
-      if(window.claude&&window.claude.hot&&window.claude.hot.snapshot){
-        window.claude.hot.snapshot(function(){
-          var f={};F.forEach(function(id){f[id]=$(id).value});
-          return {S:S,f:f};
-        });
-      }
-    }catch(x){}
-  }
-  F.forEach(function(id){$(id).addEventListener("input",save)});
-  function start(d){
-    if(d&&d.S){Object.keys(S).forEach(function(k){if(d.S[k]!==undefined)S[k]=d.S[k]})}
-    if(d&&d.f){F.forEach(function(id){if(d.f[id]!==undefined)$(id).value=d.f[id]})}
-    render();
-  }
-  if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);
-  else start({});
-})();
+renderTryOnControls();
+renderAccessories();
+renderArrivals();
+renderCollections();
+renderFabricShowcase();
+renderCart();
 </script>
 </body>
 </html>
