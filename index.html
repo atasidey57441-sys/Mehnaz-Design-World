@@ -18,8 +18,8 @@
     --gold-light: #DFC79A;
     --navy: #14213D;
     --navy-light: #1E3158;
-    --text: #1F1B16;
-    --muted: #6C6356;
+    --text: #1A1612;
+    --muted: #4F463A;
     --border: #E2D5BE;
     --success: #2C6E49;
     --radius: 12px;
@@ -30,10 +30,13 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background: var(--cream);
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.55;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
   h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
 
@@ -75,16 +78,16 @@
   }
   .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
   .brand-text strong { font-family: 'Cormorant Garamond', serif; font-size: 21px; letter-spacing: 0.08em; }
-  .brand-text span { font-size: 9.5px; letter-spacing: 0.22em; color: var(--gold-dark); text-transform: uppercase; font-weight: 600; }
+  .brand-text span { font-size: 10.5px; letter-spacing: 0.22em; color: var(--gold-dark); text-transform: uppercase; font-weight: 700; }
 
   nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .nav-btn {
     background: transparent;
     border: none;
     padding: 8px 14px;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 500;
-    color: var(--muted);
+    color: #4F463A;
     cursor: pointer;
     border-bottom: 2px solid transparent;
     transition: all 0.2s;
@@ -98,7 +101,7 @@
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 6px 14px;
-    font-size: 12.5px;
+    font-size: 13px;
     width: 210px;
     color: var(--text);
     outline: none;
@@ -219,13 +222,13 @@
   }
   .stage-badge {
     position: absolute;
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: blur(6px);
+    background: rgba(255,255,255,0.96);
+    /* backdrop-filter removed for clarity */
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 5px 12px;
-    font-size: 11.5px;
-    font-weight: 600;
+    font-size: 12.5px;
+    font-weight: 700;
     color: var(--navy);
     display: flex; align-items: center; gap: 6px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.06);
@@ -278,7 +281,7 @@
   .acc-card:hover { border-color: var(--gold); }
   .acc-card.equipped { background: #FFFDF7; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
   .acc-card strong { font-size: 12px; color: var(--navy); display: block; line-height: 1.25; }
-  .acc-card small { font-size: 10.5px; color: var(--muted); }
+  .acc-card small { font-size: 11.5px; color: #4F463A; }
   .acc-status {
     font-size: 10.5px; font-weight: 600; padding: 3px 6px; border-radius: 5px;
     text-align: center; background: #fff; border: 1px solid var(--border); color: var(--navy);
@@ -370,7 +373,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   }
   .custom-banner h3 { font-size: 22px; color: var(--navy); }
-  .custom-banner p { font-size: 12.5px; color: var(--muted); }
+  .custom-banner p { font-size: 13.5px; color: #4F463A; }
 
   /* Cart & Bespoke Order Summary */
   .cart-layout { display: grid; grid-template-columns: 1fr 370px; gap: 22px; align-items: start; }
@@ -382,7 +385,7 @@
   .cart-item img { width: 110px; height: 145px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--border); }
   .cart-item-info { flex: 1; }
   .cart-item-info h3 { font-size: 20px; color: var(--navy); margin-bottom: 4px; }
-  .cart-meta { font-size: 12px; color: var(--muted); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 8px 0; }
+  .cart-meta { font-size: 13px; color: #4F463A; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 8px 0; }
   .bespoke-badge {
     display: inline-block; background: var(--beige); color: var(--gold-dark);
     font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 12px;
@@ -407,7 +410,7 @@
 
   footer {
     background: #fff; border-top: 1px solid var(--border);
-    padding: 18px 24px; text-align: center; font-size: 12px; color: var(--muted); margin-top: 32px;
+    padding: 18px 24px; text-align: center; font-size: 13px; color: #4F463A; margin-top: 32px;
   }
 </style>
 </head>
@@ -501,6 +504,11 @@
         <p>Select Silhouette, Neckline, Sleeves, Artisan Embroidery, Fibre, Universal Color &amp; enter Custom Measurements.</p>
       </div>
       <button class="btn-primary" onclick="switchView('custom')">Open Custom Couture Studio &rarr;</button>
+    </div>
+
+    <div class="panel" style="margin-top:20px;">
+      <div class="panel-title"><span id="dress-results-title">Dresses in this style</span><span style="color:var(--gold-dark);font-size:12px;font-weight:700;">Click a dress to preview it</span></div>
+      <div class="catalog-grid" id="dress-type-results" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));"></div>
     </div>
   </section>
 
@@ -900,7 +908,95 @@ function applyVisualFilters() {
   updateCustomSummary();
 }
 
-function setDressType(d) { state.dressType = d; renderTryOnControls(); }
+function dressTypeImage(type) {
+  const map = {
+    'Anarkali Set': 'assets/images/model-anarkali.jpg',
+    'Lehenga Set': 'assets/images/arrival-lehenga.jpg',
+    'Sharara Suit': 'assets/images/arrival-sharara.jpg',
+    'Saree / Pre-Draped': 'assets/images/arrival-saree.jpg',
+    'Party Wear Dress': 'assets/images/col-partywear.jpg',
+    'Evening Gown': 'assets/images/col-partywear.jpg',
+    'Kurti & Palazzo': 'assets/images/col-indowestern.jpg',
+    'Gharara Suit': 'assets/images/col-sharara.jpg',
+    'Indo-Western Fusion': 'assets/images/col-indowestern.jpg'
+  };
+  return map[type] || 'assets/images/model-anarkali.jpg';
+}
+
+function renderDressTypeResults() {
+  const type = state.dressType;
+  const typeKey = type.toLowerCase();
+  const keywords = typeKey.split(/[^a-z]+/).filter(w => w.length > 2 && !['set','wear','pre','and','suit'].includes(w));
+  const byType = (COLLECTIONS || []).filter(c => {
+    const ct = (c.type||'').toLowerCase();
+    const cn = (c.name||'').toLowerCase();
+    if (ct === typeKey) return true;
+    if (type === 'Anarkali Set' && ct.includes('anarkali')) return true;
+    if (type === 'Lehenga Set' && ct.includes('lehenga')) return true;
+    if (type === 'Sharara Suit' && (ct.includes('sharara') || ct.includes('gharara'))) return true;
+    if (type === 'Saree / Pre-Draped' && ct.includes('saree')) return true;
+    if (type === 'Party Wear Dress' && ct.includes('party')) return true;
+    if (type === 'Evening Gown' && (ct.includes('party') || ct.includes('indo'))) return true;
+    if (type === 'Kurti & Palazzo' && (ct.includes('indo') || ct.includes('ready'))) return true;
+    if (type === 'Gharara Suit' && (ct.includes('sharara') || ct.includes('gharara'))) return true;
+    if (type === 'Indo-Western Fusion' && ct.includes('indo')) return true;
+    return keywords.some(k => ct.includes(k) || cn.includes(k));
+  });
+  const arrivalMatches = (ARRIVALS || []).filter(a => {
+    const n = (a.name||'').toLowerCase();
+    if (type === 'Anarkali Set' && n.includes('anarkali')) return true;
+    if (type === 'Lehenga Set' && n.includes('lehenga')) return true;
+    if (type === 'Sharara Suit' && (n.includes('sharara') || n.includes('gharara'))) return true;
+    if (type === 'Saree / Pre-Draped' && n.includes('saree')) return true;
+    return keywords.some(k => n.includes(k));
+  });
+  const items = [];
+  const seen = new Set();
+  byType.forEach(c => { const k=c.name; if(!seen.has(k)){ seen.add(k); items.push({name:c.name, img:c.img, price:'From Collection', fabric:c.fabric, kind:'collection'}); } });
+  arrivalMatches.forEach(a => { const k=a.name; if(!seen.has(k)){ seen.add(k); items.push({name:a.name, img:a.img, price:a.price, fabric:a.fabric, kind:'arrival'}); } });
+  const fallback = items.length ? items : (COLLECTIONS||[]).slice(0,4).map(c=>({name:c.name,img:c.img,price:'From Collection',fabric:c.fabric,kind:'collection'}));
+  const title = document.getElementById('dress-results-title');
+  if (title) title.textContent = type + ' — available designs';
+  const grid = document.getElementById('dress-type-results');
+  if (!grid) return;
+  grid.innerHTML = fallback.map((item, idx) => 
+    <div class="product-card" style="cursor:pointer;" onclick="previewDressTypeItem()" data-name="" data-img="" data-fabric="">
+      <div class="product-img" style="height:260px;">
+        <span class="fabric-tag"></span>
+        <img src="" alt="" style="width:100%;height:100%;object-fit:cover;object-position:top center;" onerror="this.onerror=null;this.src='assets/images/model-anarkali.jpg'" />
+      </div>
+      <div class="product-body">
+        <h3 style="font-size:20px;"></h3>
+        <div class="price-row"><span style="font-size:14px;"></span><span style="font-size:12px;color:#4F463A;"></span></div>
+        <button class="btn-gold" type="button">Preview this dress</button>
+      </div>
+    </div>
+  ).join('');
+  window.__dressTypeResults = fallback;
+
+  // also update the main model preview image to match the selected dress type
+  const previewImg = document.getElementById('tryon-model-img');
+  if (previewImg) {
+    const typeImg = (fallback[0] && fallback[0].img) ? fallback[0].img : dressTypeImage(type);
+    previewImg.onerror = function(){ this.onerror=null; this.src='assets/images/model-anarkali.jpg'; };
+    previewImg.src = typeImg;
+    previewImg.alt = type + ' preview';
+  }
+}
+
+function previewDressTypeItem(idx) {
+  const item = (window.__dressTypeResults || [])[idx];
+  if (!item) return;
+  const img = document.getElementById('tryon-model-img');
+  if (img) { img.src = item.img; img.alt = item.name; img.style.transform = 'scale(1)'; state.zoomed = false; }
+  const status = document.getElementById('stage-fibre-status');
+  if (status) status.innerHTML = ${state.fibre.name} &bull;  &bull; ;
+  applyVisualFilters();
+  showToast('Previewing: ' + item.name);
+  document.querySelector('.model-stage')?.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function setDressType(d) { state.dressType = d; renderTryOnControls(); renderDressTypeResults(); }
 function setColor(i) { state.color = COLORS[i]; renderTryOnControls(); }
 function setFibre(i) { state.fibre = FIBRES[i]; renderTryOnControls(); renderFabricCompare(); }
 function zoomModel() {
@@ -936,7 +1032,7 @@ function renderArrivals() {
     <div class="product-card">
       <div class="product-img">
         <span class="fabric-tag">${item.fabric}</span>
-        <img src="${item.img}" alt="${item.name}" />
+        <img src="${item.img}" alt="${item.name}" onerror="this.onerror=null;this.src='assets/images/cart-bespoke.jpg'" />
       </div>
       <div class="product-body">
         <h3>${item.name}</h3>
@@ -1105,6 +1201,7 @@ renderAccessories();
 renderArrivals();
 renderCollections();
 renderFabricShowcase();
+renderDressTypeResults();
 renderCart();
 </script>
 </body>
