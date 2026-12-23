@@ -1,13 +1,24 @@
-import { put, get } from '@vercel/blob';
+import { put, head, BlobNotFoundError } from '@vercel/blob';
 import { isAdmin } from './_auth.mjs';
 
 const FILE = 'cms/content.json';
 
+async function read() {
+  let info;
+  try { info = await head(FILE); }
+  catch (e) {
+    if (e instanceof BlobNotFoundError) return {}; // nothing saved yet
+    throw e;
+  }
+  const r = await fetch(`${info.url}?v=${new Date(info.uploadedAt).getTime()}`);
+  if (!r.ok) throw new Error(`Reading saved content failed with status ${r.status}`);
+  return r.json();
+}
+
 export default async function handler(req, res) {
   try {
     if (req.method === 'GET') {
-      const blob = await get(FILE, { access: 'public', useCache: false });
-      const data = blob ? await new Response(blob.stream).json() : {};
+      const data = await read();
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=10');
       return res.status(200).json(data);
     }
@@ -20,6 +31,7 @@ export default async function handler(req, res) {
   } catch (e) {
     console.error(e);
     res.setHeader('Cache-Control', 'no-store');
-    res.status(500).json({ error: 'Storage error. Is a public Blob store connected to this project?' });
+    // only a logged-in admin sees the technical reason
+    res.status(500).json({ error: isAdmin(req) ? `Storage error: ${e.message}` : 'Storage error' });
   }
 }
