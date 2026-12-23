@@ -208,6 +208,7 @@
   .model-photo-wrap img {
     width: 100%; height: 100%;
     object-fit: cover; object-position: top center;
+    image-rendering: -webkit-optimize-contrast;
     transition: filter 0.35s ease, transform 0.4s ease;
   }
   .fibre-overlay {
@@ -406,9 +407,107 @@
   }
 
   footer {
-    background: #fff; border-top: 1px solid var(--border);
-    padding: 18px 24px; text-align: center; font-size: 12px; color: var(--muted); margin-top: 32px;
+    background: var(--navy);
+    color: #E8E1D3;
+    border-top: 3px solid var(--gold);
+    margin-top: 40px;
+    font-size: 13px;
   }
+  .footer-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 24px 24px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+    gap: 28px;
+  }
+  @media (max-width: 900px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .footer-inner { grid-template-columns: 1fr; } }
+  .footer-brand strong {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px;
+    letter-spacing: 0.08em;
+    color: #fff;
+    display: block;
+    line-height: 1.1;
+  }
+  .footer-brand span {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .footer-brand p {
+    margin-top: 12px;
+    color: #C9C0AF;
+    line-height: 1.6;
+    max-width: 34ch;
+  }
+  .footer-col h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+    letter-spacing: 0.03em;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .footer-links button, .footer-links a {
+    background: transparent;
+    border: none;
+    color: #E8E1D3;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    transition: color 0.2s;
+  }
+  .footer-links button:hover, .footer-links a:hover { color: var(--gold-light); }
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #E8E1D3;
+  }
+  .contact-list li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
+  .contact-icon { color: var(--gold-light); font-size: 14px; flex-shrink: 0; }
+  .footer-social {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .footer-social a {
+    border: 1px solid rgba(223, 199, 154, 0.45);
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .footer-social a:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 16px 24px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: #B8AF9E;
+  }
+  .footer-bottom code { color: var(--gold-light); }
 </style>
 </head>
 <body>
@@ -546,6 +645,10 @@
           <option value="Saree">Handwoven Sarees</option>
           <option value="Indo-Western">Indo-Western Fusion</option>
           <option value="Velvet">Festive Velvet Edit</option>
+          <option value="Kurti">Kurti &amp; Palazzo Sets</option>
+          <option value="Gown">Evening &amp; Reception Gowns</option>
+          <option value="Gharara">Heritage Gharara Edit</option>
+          <option value="Kaftan">Festive Kaftans</option>
         </select>
       </div>
       <div class="filter-group">
@@ -730,8 +833,54 @@
   </section>
 </main>
 
-<footer>
-  &copy; 2026 Mehnaz Design World. Handcrafted Couture &amp; Authentic Heritage Fibres.
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>MEHNAZ</strong>
+      <span>Design World</span>
+      <p>Custom dresses cut to your measure and finished by hand. Explore realistic virtual try-on, authentic heritage fibres, and bespoke couture tailored for every occasion.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#contact" onclick="showToast('Add your Instagram URL here')">Instagram</a>
+        <a href="#contact" onclick="showToast('Add your Facebook URL here')">Facebook</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul class="footer-links">
+        <li><button type="button" onclick="switchView('arrivals')">New Arrivals</button></li>
+        <li><button type="button" onclick="switchView('collections')">Collections &amp; Party Wear</button></li>
+        <li><button type="button" onclick="switchView('tryon')">Virtual Try-On</button></li>
+        <li><button type="button" onclick="switchView('custom')">Custom Boutique</button></li>
+        <li><button type="button" onclick="switchView('fabric')">Fabric &amp; Craft</button></li>
+        <li><button type="button" onclick="switchView('fitting')">Virtual Fitting Room</button></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Customer Care</h4>
+      <ul class="footer-links">
+        <li><button type="button" onclick="switchView('cart')">Shopping Bag &amp; Checkout</button></li>
+        <li><button type="button" onclick="switchView('cart');showToast('Enter your details, then tap Book Free Styling Consultation.')">Book a Fitting</button></li>
+        <li><button type="button" onclick="showToast('Two complimentary fittings are included with custom orders.')">Alterations &amp; Fit Policy</button></li>
+        <li><button type="button" onclick="showToast('Worldwide shipping available on ready-to-wear and bespoke orders.')">Shipping &amp; Delivery</button></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact Details</h4>
+      <ul class="contact-list">
+        <li><span class="contact-icon">&#128205;</span><span>Shop 12, Market Road, Your City</span></li>
+        <li><span class="contact-icon">&#128222;</span><a href="tel:+910000000000" style="color:inherit;text-decoration:none;">+91 00000 00000</a></li>
+        <li><span class="contact-icon">&#9993;</span><a href="mailto:hello@mehnazdesignworld.com" style="color:inherit;text-decoration:none;">hello@mehnazdesignworld.com</a></li>
+        <li><span class="contact-icon">&#128337;</span><span>Monday to Saturday, 10:30 AM &ndash; 8:00 PM</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Mehnaz Design World. All rights reserved.</span>
+  </div>
 </footer>
 
 <div class="toast" id="toast"></div>
@@ -741,6 +890,18 @@ const DRESS_TYPES = [
   'Anarkali Set', 'Lehenga Set', 'Sharara Suit', 'Saree / Pre-Draped',
   'Party Wear Dress', 'Evening Gown', 'Kurti & Palazzo', 'Gharara Suit', 'Indo-Western Fusion'
 ];
+
+const DRESS_IMAGES = {
+  'Anarkali Set': 'assets/images/model-anarkali.jpg',
+  'Lehenga Set': 'assets/images/col-lehenga.jpg',
+  'Sharara Suit': 'assets/images/col-sharara.jpg',
+  'Saree / Pre-Draped': 'assets/images/col-saree.jpg',
+  'Party Wear Dress': 'assets/images/col-partywear.jpg',
+  'Evening Gown': 'assets/images/col-velvet.jpg',
+  'Kurti & Palazzo': 'assets/images/arrival-anarkali.jpg',
+  'Gharara Suit': 'assets/images/arrival-sharara.jpg',
+  'Indo-Western Fusion': 'assets/images/col-indowestern.jpg'
+};
 
 const COLORS = [
   { name: 'Royal Navy', hex: '#1B2E59', filter: 'hue-rotate(0deg) saturate(1)' },
@@ -758,7 +919,7 @@ const COLORS = [
 ];
 
 const FIBRES = [
-  { id: 'silk', name: 'Pure Silk', desc: 'Rich lustrous sheen, heavy fluid drape', img: 'assets/images/swatch-silk.jpg', note: '100% Mulberry Silk — Luminous luster, fluid drape & crisp zari reflection.', sheen: 'brightness(1.05) contrast(1.06)', overlay: 'linear-gradient(125deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 45%, rgba(255,255,255,0.22) 100%)', drape: 95, breath: 75, gsm: '75 GSM' },
+  { id: 'silk', name: 'Pure Silk', desc: 'Rich lustrous sheen, heavy fluid drape', img: 'assets/images/swatch-silk.jpg', note: '100% Mulberry Silk — Luminous luster, fluid drape & crisp zari reflection.', sheen: 'brightness(1) contrast(1)', overlay: 'linear-gradient(125deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 45%, rgba(255,255,255,0.22) 100%)', drape: 95, breath: 75, gsm: '75 GSM' },
   { id: 'velvet', name: 'Royal Velvet', desc: 'Plush soft texture, heavyweight drape', img: 'assets/images/swatch-velvet.jpg', note: 'Plush Royal Velvet — Deep matte-plush absorption, rich shadows & structured fall.', sheen: 'brightness(0.88) contrast(1.18) saturate(1.2)', overlay: 'radial-gradient(circle at 50% 40%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.35) 100%)', drape: 72, breath: 35, gsm: '240 GSM' },
   { id: 'georgette', name: 'Georgette & Chiffon', desc: 'Lightweight, crinkled sheer texture', img: 'assets/images/swatch-georgette.jpg', note: 'Georgette & Chiffon — Airy, soft crinkled weave with subtle light diffusion.', sheen: 'brightness(1.06) contrast(0.95)', overlay: 'linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 100%)', drape: 98, breath: 90, gsm: '45 GSM' },
   { id: 'organza', name: 'Crisp Organza', desc: 'Structured sheer volume & crisp sheen', img: 'assets/images/swatch-organza.jpg', note: 'Crisp Organza — Translucent structured flare with delicate iridescent highlights.', sheen: 'brightness(1.12) contrast(1.02) saturate(0.9)', overlay: 'linear-gradient(135deg, rgba(255,255,255,0.32) 0%, transparent 50%, rgba(255,255,255,0.24) 100%)', drape: 62, breath: 88, gsm: '35 GSM' },
@@ -807,7 +968,13 @@ const COLLECTIONS = [
   { name: 'Designer Party Wear', type: 'Party Wear', count: '48 Glamorous Styles', fabric: 'Party Wear • Sequin & Silk', img: 'assets/images/col-partywear.jpg' },
   { name: 'Handwoven Sarees', type: 'Saree', count: '56 Heirloom Pieces', fabric: '100% Handwoven Silk', img: 'assets/images/col-saree.jpg' },
   { name: 'Indo-Western Fusion', type: 'Indo-Western', count: '32 Contemporary Cuts', fabric: 'Silk & Organza Blend', img: 'assets/images/col-indowestern.jpg' },
-  { name: 'Festive Velvet Edit', type: 'Velvet', count: '42 Luxury Styles', fabric: 'Plush Royal Velvet', img: 'assets/images/col-velvet.jpg' }
+  { name: 'Festive Velvet Edit', type: 'Velvet', count: '42 Luxury Styles', fabric: 'Plush Royal Velvet', img: 'assets/images/col-velvet.jpg' },
+  { name: 'Kurti & Palazzo Sets', type: 'Kurti', count: '44 Everyday Luxe', fabric: 'Linen-Cotton & Silk', img: 'assets/images/arrival-anarkali.jpg' },
+  { name: 'Evening & Reception Gowns', type: 'Gown', count: '29 Couture Gowns', fabric: 'Velvet & Sequin Silk', img: 'assets/images/model-anarkali.jpg' },
+  { name: 'Heritage Gharara Edit', type: 'Gharara', count: '26 Festive Sets', fabric: 'Georgette & Zari', img: 'assets/images/arrival-sharara.jpg' },
+  { name: 'Floral Organza Sarees', type: 'Saree', count: '34 Sheer Classics', fabric: 'Crisp Organza', img: 'assets/images/arrival-saree.jpg' },
+  { name: 'Cocktail Party Wear', type: 'Party Wear', count: '36 Evening Styles', fabric: 'Shimmer Georgette', img: 'assets/images/arrival-lehenga.jpg' },
+  { name: 'Festive Kaftans', type: 'Kaftan', count: '24 Resort & Eid Cuts', fabric: 'Chiffon & Pure Silk', img: 'assets/images/col-indowestern.jpg' }
 ];
 
 function savedWishlist() {
@@ -909,7 +1076,7 @@ function renderTryOnControls() {
   document.getElementById('dress-type-grid').innerHTML = DRESS_TYPES.map(d =>
     `<button class="pill ${state.dressType === d ? 'active' : ''}" onclick="setDressType('${d}')">${d}</button>`
   ).join('');
-  document.getElementById('custom-silhouette-grid').innerHTML = DRESS_TYPES.slice(0, 6).map(d =>
+  document.getElementById('custom-silhouette-grid').innerHTML = DRESS_TYPES.map(d =>
     `<button class="pill ${state.dressType === d ? 'active' : ''}" onclick="setDressType('${d}')">${d}</button>`
   ).join('');
 
@@ -943,15 +1110,15 @@ function applyVisualFilters() {
   });
   ['tryon-fibre-overlay', 'custom-fibre-overlay'].forEach(id => {
     const ov = document.getElementById(id);
-    if (ov) { ov.style.background = state.fibre.overlay; ov.style.opacity = '0.85'; }
+    if (ov) { ov.style.background = state.fibre.overlay; ov.style.opacity = state.fibre.id === 'silk' ? '0' : '0.22'; }
   });
   document.getElementById('stage-fibre-status').innerHTML = `${state.fibre.name} &bull; ${state.color.name} &bull; ${state.dressType}`;
   updateCustomSummary();
 }
 
 function setDressType(d) {
-  if (state.product && state.product.dress !== d) loadProduct(null);
   state.dressType = d;
+  loadProduct(null, DRESS_IMAGES[d]);
   renderTryOnControls();
 }
 
@@ -972,11 +1139,11 @@ function tryArrival(sku) {
   showToast(`Loaded ${item.name} into Virtual Try-On`);
 }
 
-function tryCollection(type) {
-  const col = COLLECTIONS.find(c => c.type === type);
-  const dress = { Bridal: 'Lehenga Set', Anarkali: 'Anarkali Set', Lehenga: 'Lehenga Set', Sharara: 'Sharara Suit', 'Party Wear': 'Party Wear Dress', Saree: 'Saree / Pre-Draped', 'Indo-Western': 'Indo-Western Fusion', Velvet: 'Lehenga Set' };
+function tryCollection(name) {
+  const col = COLLECTIONS.find(c => c.name === name);
+  const dress = { Bridal: 'Lehenga Set', Anarkali: 'Anarkali Set', Lehenga: 'Lehenga Set', Sharara: 'Sharara Suit', 'Party Wear': 'Party Wear Dress', Saree: 'Saree / Pre-Draped', 'Indo-Western': 'Indo-Western Fusion', Velvet: 'Lehenga Set', Kurti: 'Kurti & Palazzo', Gown: 'Evening Gown', Gharara: 'Gharara Suit', Kaftan: 'Indo-Western Fusion' };
   loadProduct(null, col.img);
-  state.dressType = dress[type];
+  state.dressType = dress[col.type];
   renderTryOnControls();
   switchView('tryon');
   showToast(`Loaded ${col.name} into Virtual Try-On`);
@@ -1047,7 +1214,7 @@ function renderCollections() {
         <h3>${col.name}</h3>
         <div style="font-size:12px;color:var(--muted);">${col.count} • All colors available</div>
         <div class="mini-swatches">${COLORS.slice(0, 6).map(c => `<span style="background:${c.hex}"></span>`).join('')}</div>
-        <button class="btn-gold" onclick="tryCollection('${col.type}')">Explore &amp; Try On</button>
+        <button class="btn-gold" onclick="tryCollection('${col.name}')">Explore &amp; Try On</button>
       </div>
     </div>
   `).join('') || '<p>No matching collections found.</p>';
