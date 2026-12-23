@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<base href="/">
+<title>Admin — Mehnaz Design World</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:#FAF6EE;color:#1B2E59}
+input,textarea,button{font:inherit;padding:8px 10px;border:1px solid #d8cdb8;border-radius:6px;background:#fff;color:inherit}
+input:not([type=color]):not([type=file]),textarea{width:100%}
+button{cursor:pointer}button.main{background:#1B2E59;color:#fff}
+#login{max-width:340px;margin:12vh auto;padding:20px;display:grid;gap:10px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #d8cdb8;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;z-index:2}
+header strong{margin-right:auto}nav{padding:12px 16px 0;display:flex;gap:6px;flex-wrap:wrap}
+main{max-width:860px;margin:auto;padding:16px}
+details,.item{background:#fff;border:1px solid #d8cdb8;border-radius:8px;padding:10px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;text-transform:capitalize}
+label{display:block;margin:8px 0 3px;font-size:12px;font-weight:600;text-transform:capitalize}
+.row{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}img{max-height:80px;max-width:100%;border-radius:6px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<form id="login" hidden>
+  <h2>Admin login</h2>
+  <input name="user" placeholder="User ID" autocomplete="username" required>
+  <input name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+  <button class="main">Log in</button><div id="err"></div>
+</form>
+<div id="app" hidden>
+  <header><strong>Mehnaz Admin</strong><span id="status"></span><a href="/" target="_blank">View site</a><button id="out">Log out</button><button class="main" id="save">Save changes</button></header>
+  <nav id="tabs"></nav>
+  <main id="panel"></main>
+</div>
+<script src="/content.js"></script>
+<script src="/cms.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+let text = {}, data = {}, fields = [], tab = 'page text', dirty = false;
+const changed = () => { dirty = true; $('#status').textContent = 'Unsaved changes'; };
+window.onbeforeunload = () => dirty || undefined;
+
+async function api(url, method = 'GET', body) {
+  const r = await fetch(url, { method, headers: body && { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Request failed (' + r.status + ')');
+  return j;
+}
+
+function upload(file, done) {
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = async () => {
+    const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = el('canvas', { width: img.width * k, height: img.height * k });
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    $('#status').textContent = 'Uploading…';
+    try { done((await api('/api/upload', 'POST', { image: c.toDataURL('image/webp', 0.85) })).url); changed(); }
+    catch (e) { $('#status').textContent = e.message; }
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+}
+
+// One input for a string or number; images get preview and upload
+function input(name, value, set) {
+  const isImage = /^(image|img|bespoke|accessory)$/i.test(name);
+  const long = typeof value === 'string' && value.length > 70;
+  const box = el(long ? 'textarea' : 'input', { value });
+  if (typeof value === 'number') box.type = 'number';
+  const wrap = el('div', {}, el('label', { textContent: name }), box);
+  const preview = isImage && el('img', { src: value });
+  const update = v => { set(typeof value === 'number' ? Number(v) : v); if (preview) preview.src = v; changed(); };
+  box.oninput = () => update(box.value);
+  if (name === 'hex') wrap.append(el('input', { type: 'color', value, oninput: e => { box.value = e.target.value; update(box.value); } }));
+  if (isImage) wrap.append(el('div', { className: 'row' }, preview, el('input', { type: 'file', accept: 'image/*', onchange: e => e.target.files[0] && upload(e.target.files[0], u => { box.value = u; set(u); preview.src = u; }) })));
+  return wrap;
+}
+
+// Builds a form for any shape of data, so every value is editable
+function editor(obj, key, name) {
+  const value = obj[key];
+  if (Array.isArray(value)) {
+    const redo = () => { changed(); render(); };
+    const move = (i, j) => { [value[i], value[j]] = [value[j], value[i]]; redo(); };
+    const items = value.map((v, i) => el('div', { className: 'item' },
+      editor(value, i, '#' + (i + 1)),
+      el('div', { className: 'row' },
+        el('button', { textContent: '↑', disabled: !i, onclick: () => move(i, i - 1) }),
+        el('button', { textContent: '↓', disabled: i === value.length - 1, onclick: () => move(i, i + 1) }),
+        el('button', { textContent: 'Delete', disabled: value.length === 1, onclick: () => { if (confirm('Delete this item?')) { value.splice(i, 1); redo(); } } }))));
+    return el('div', {}, el('label', { textContent: name }), ...items,
+      el('button', { textContent: '+ Add (copies last)', onclick: () => { value.push(structuredClone(value.at(-1))); redo(); } }));
+  }
+  if (value && typeof value === 'object') return el('div', {}, ...Object.keys(value).map(k => editor(value, k, k)));
+  return input(name, value, v => obj[key] = v);
+}
+
+function render() {
+  $('#tabs').replaceChildren(...['page text', ...Object.keys(data)].map(t =>
+    el('button', { textContent: t, className: t === tab ? 'main' : '', onclick: () => { tab = t; render(); } })));
+  if (tab !== 'page text') return $('#panel').replaceChildren(editor(data, tab, tab));
+  const groups = {};
+  fields.forEach(f => (groups[f.group] ||= []).push(f));
+  $('#panel').replaceChildren(...Object.entries(groups).map(([g, list]) => el('details', {}, el('summary', { textContent: g }),
+    ...list.map(f => input(f.type === 'image' ? 'image' : f.type + ': ' + f.value.slice(0, 40), text[f.key] ?? f.value, v => {
+      if (v === f.value) delete text[f.key]; else text[f.key] = v;
+    })))));
+}
+
+async function start() {
+  try { await api('/api/login'); } catch { $('#login').hidden = false; return; }
+  const [html, saved] = await Promise.all([fetch('/index.html', { cache: 'no-store' }).then(r => r.text()), api('/api/content?t=' + Date.now())])
+    .catch(e => { document.body.textContent = e.message; throw e; });
+  fields = CMS.fields(new DOMParser().parseFromString(html, 'text/html'));
+  text = saved.text || {};
+  data = structuredClone({ ...DEFAULTS, ...saved.data });
+  $('#login').hidden = true; $('#app').hidden = false; render();
+}
+$('#login').onsubmit = async e => {
+  e.preventDefault();
+  try { await api('/api/login', 'POST', Object.fromEntries(new FormData(e.target))); e.target.reset(); start(); }
+  catch (x) { $('#err').textContent = x.message; }
+};
+$('#save').onclick = async () => {
+  $('#status').textContent = 'Saving…';
+  try { await api('/api/content', 'PUT', { text, data }); dirty = false; $('#status').textContent = 'Saved. Live in about 10 seconds.'; }
+  catch (e) { $('#status').textContent = e.message; }
+};
+$('#out').onclick = async () => { await api('/api/login', 'DELETE'); dirty = false; location.reload(); };
+start();
+</script>
+</body>
+</html>
